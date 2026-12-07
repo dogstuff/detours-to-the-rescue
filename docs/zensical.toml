@@ -51,6 +51,9 @@ nav = [
   { "Downloads" = [
     "downloads/index.md",
   ] },
+  { "Other Resources" = [
+    "other-resources/index.md",
+  ] },
 ]
 
 plugins = [
