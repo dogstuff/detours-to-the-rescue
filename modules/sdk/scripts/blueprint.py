@@ -351,7 +351,9 @@ def member(
     bit_width: int | None = None,
     doc: str | None = None,
 ) -> StructMember:
-    return StructMember(type=type, name=name, offset=offset, bit_width=bit_width, doc=doc)
+    return StructMember(
+        type=type, name=name, offset=offset, bit_width=bit_width, doc=doc
+    )
 
 
 def param(type: str, name: str, *, doc: str | None = None) -> Param:

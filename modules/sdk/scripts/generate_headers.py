@@ -1533,9 +1533,7 @@ def base_type_name(type_: str) -> str:
 def sort_struct_rows_by_value_dependencies(rows: list[object]) -> list[object]:
     """Order struct rows so embedded struct fields are defined before their users."""
 
-    structs = {
-        row.name: row for row in rows if isinstance(row, StructRow)
-    }
+    structs = {row.name: row for row in rows if isinstance(row, StructRow)}
     if not structs:
         return rows
 
@@ -1616,9 +1614,7 @@ def derived_forward_names(blueprint: BlueprintRows, rows: list[object]) -> list[
     names = []
     seen = set()
     excluded_names = declared_type_names(rows)
-    struct_names = {
-        row.name for row in rows if isinstance(row, StructRow)
-    }
+    struct_names = {row.name for row in rows if isinstance(row, StructRow)}
 
     def add(name: str) -> None:
         """Append one forward type when it has not already been declared."""
@@ -1665,7 +1661,9 @@ def header_type_context(blueprint: BlueprintRows) -> HeaderTypes:
 
     type_prefix_rows, packed_type_rows = split_type_rows(blueprint.structs)
     packed_type_rows = sort_struct_rows_by_value_dependencies(packed_type_rows)
-    record_tags = {row.name: row.tag for row in blueprint.structs if isinstance(row, StructRow)}
+    record_tags = {
+        row.name: row.tag for row in blueprint.structs if isinstance(row, StructRow)
+    }
     forward_names = {
         name: record_tags.get(name, "struct")
         for name in derived_forward_names(blueprint, blueprint.structs)

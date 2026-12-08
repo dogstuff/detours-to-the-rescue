@@ -114,7 +114,8 @@ static bool resolve_toc(
 
 	if (options->toc_entries) {
 		*out_entries = options->toc_entries;
-		*out_count = options->toc_count ? options->toc_count : DTTR_UTIL_PKG_DEFAULT_TOC_COUNT;
+		*out_count = options->toc_count ? options->toc_count
+										: DTTR_UTIL_PKG_DEFAULT_TOC_COUNT;
 		return true;
 	}
 
@@ -144,7 +145,8 @@ static bool resolve_toc(
 	}
 
 	*out_entries = (const DTTR_PCDOGS_T_PKG_TOCEntry *)toc_addr;
-	*out_count = options->toc_count && options->toc_count < capacity ? options->toc_count : capacity;
+	*out_count = options->toc_count && options->toc_count < capacity ? options->toc_count
+																	 : capacity;
 
 	return true;
 }

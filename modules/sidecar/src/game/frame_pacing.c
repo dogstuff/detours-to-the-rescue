@@ -60,6 +60,31 @@ bool dttr_game_frame_advanced(
 		   || before->last_tick != after->last_tick;
 }
 
+uint64_t dttr_game_frame_limiter_wait_ns(const DTTR_Core_Context *ctx) {
+	if (!DTTR_PCDOGS_F_Timer_GetElapsedTickCount->IsResolved()) {
+		return 0;
+	}
+
+	dttr_game_frame_progress progress;
+	if (!dttr_game_frame_progress_read(&progress)
+		|| (progress.flags & DTTR_GAME_FLAG_UNPACED) != 0) {
+		return 0;
+	}
+
+	int32_t now = 0;
+	if (!DTTR_ResultOK(DTTR_PCDOGS_F_Timer_GetElapsedTickCount->Call(ctx, &now))) {
+		return 0;
+	}
+
+	// Unsigned math matches the native gate; a rewound or reset timer reads as open.
+	const uint32_t elapsed = (uint32_t)now - progress.last_tick;
+	if (elapsed >= DTTR_GAME_FRAME_LIMITER_WINDOW_MS) {
+		return 0;
+	}
+
+	return (uint64_t)(DTTR_GAME_FRAME_LIMITER_WINDOW_MS - elapsed) * 1000000ull;
+}
+
 #ifdef DTTR_MODS_ENABLED
 void dttr_game_neutralize_frame_limiter(const DTTR_Core_Context *ctx) {
 	if (!dttr_timing_fixed_policy_active() || !dttr_game_scene_is_steady()

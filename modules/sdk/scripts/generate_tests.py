@@ -10,7 +10,12 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 
 from codegen import c_mask, c_sig, write_or_check
-from generate_headers import StructRow, build_mask_bits, load_blueprint, pcdogs_type_name
+from generate_headers import (
+    StructRow,
+    build_mask_bits,
+    load_blueprint,
+    pcdogs_type_name,
+)
 
 try:
     from mako.template import Template

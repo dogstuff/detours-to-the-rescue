@@ -66,6 +66,18 @@ static uint64_t pace_host_tick(int cap, bool fixed_policy, bool steady_scene) {
 	return now;
 }
 
+// Sleeps until Graphics_RenderFrame's native limiter reopens. Until then the call
+// returns without advancing a frame, so a tight loop over it only burns CPU.
+// Unpaced (loading) frames bypass the limiter and are never delayed here.
+static uint64_t wait_for_native_frame_limiter(uint64_t now) {
+	const uint64_t wait = dttr_game_frame_limiter_wait_ns(dttr_sidecar_runtime_context());
+	if (wait == 0) {
+		return now;
+	}
+	SDL_DelayPrecise(wait);
+	return SDL_GetTicksNS();
+}
+
 // Initializes subsystems that own required hooks. The order mirrors
 // dttr_bootstrap_cleanup_runtime().
 bool dttr_bootstrap_install_required_hooks(const DTTR_Mods_Context *ctx) {
@@ -161,11 +173,11 @@ bool dttr_bootstrap_tick_main_loop() {
 #ifdef DTTR_MODS_ENABLED
 	fixed_policy = dttr_timing_fixed_policy_active();
 #endif
-	const uint64_t tick_start = pace_host_tick(
-		cap,
-		fixed_policy,
-		dttr_game_scene_is_steady()
-	);
+	uint64_t tick_start = pace_host_tick(cap, fixed_policy, dttr_game_scene_is_steady());
+	// The fixed timing policy opens the native limiter itself each simulation step.
+	if (!fixed_policy) {
+		tick_start = wait_for_native_frame_limiter(tick_start);
+	}
 	// Sample input after waiting so simulation sees the latest device state.
 	dttr_sidecar_poll_sdl_events();
 	const bool steady_scene = dttr_game_scene_is_steady();
@@ -273,10 +285,10 @@ dttr_startup_movies_result dttr_bootstrap_attempt_play_startup_movies() {
 		return DTTR_STARTUP_MOVIES_CONTINUE;
 	}
 
-	const char (*prefix)[DTTR_PCDOGS_D_VIDEO_PLAY_MOVIE_INTRO_PATH_PREFIX_COUNT] =
-		DTTR_PCDOGS_D_Video_PlayMovieIntro_PathPrefix->Ptr();
-	char *(*names)[DTTR_PCDOGS_D_VIDEO_PLAY_MOVIE_INTRO_FILE_NAMES_COUNT] =
-		DTTR_PCDOGS_D_Video_PlayMovieIntro_FileNames->Ptr();
+	const char (*prefix)[DTTR_PCDOGS_D_VIDEO_PLAY_MOVIE_INTRO_PATH_PREFIX_COUNT]
+		= DTTR_PCDOGS_D_Video_PlayMovieIntro_PathPrefix->Ptr();
+	char *(*names)[DTTR_PCDOGS_D_VIDEO_PLAY_MOVIE_INTRO_FILE_NAMES_COUNT]
+		= DTTR_PCDOGS_D_Video_PlayMovieIntro_FileNames->Ptr();
 	if (!prefix || !names) {
 		DTTR_LOG_WARN("Startup movie metadata unavailable; skipping intro movies");
 		return DTTR_STARTUP_MOVIES_CONTINUE;
