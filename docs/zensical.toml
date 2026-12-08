@@ -48,11 +48,11 @@ nav = [
     { "Compilation" = "technical-reference/02-compilation.md" },
     { "Internal Documentation" = "internal/" },
   ] },
-  { "Downloads" = [
-    "downloads/index.md",
-  ] },
   { "Other Resources" = [
     "other-resources/index.md",
+  ] },
+  { "Downloads" = [
+    "downloads/index.md",
   ] },
 ]
 
