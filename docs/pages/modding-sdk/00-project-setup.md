@@ -21,7 +21,7 @@ The starter mod is intentionally small:
 ```c
 #include <dttr_sdk.h>
 
-DTTR_MODS_INFO("minimal", "0.1.0", "DttR")
+DTTR_MODS_INFO(MOD_NAME, MOD_VERSION, "DttR")
 
 static const DTTR_Mods_Context *mod_ctx;
 
@@ -236,14 +236,14 @@ Choose the tab for the system you are building on. Each tab includes the full se
 
     # Copy the built DLL from the container into the same output path as local builds.
     mkdir -p build/debug
-    podman cp "$container_id:/build/debug/minimal-mod.dll" build/debug/minimal-mod.dll
+    podman cp "$container_id:/build/debug/." build/debug/
 
     # Remove the temporary container.
     podman rm "$container_id"
     ```
 
-The built mod should be here:
+The DLL filename uses the mod name and version from `project(...)` in `CMakeLists.txt` and the ABI version from the selected SDK. With the template defaults and SDK ABI 4, the debug build produces:
 
 ```text
-build/debug/minimal-mod.dll
+build/debug/minimal-v0.1.0-abiv4.dll
 ```

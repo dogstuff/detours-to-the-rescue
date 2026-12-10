@@ -1,6 +1,6 @@
 #include <dttr_sdk.h>
 
-DTTR_MODS_INFO("minimal", "0.1.0", "DttR")
+DTTR_MODS_INFO(MOD_NAME, MOD_VERSION, "DttR")
 
 static const DTTR_Mods_Context *mod_ctx;
 

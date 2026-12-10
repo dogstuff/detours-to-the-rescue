@@ -33,9 +33,8 @@ RUN if [ "$DTTR_FETCH_SDK" = "1" ]; then \
     -G "Ninja Multi-Config" \
     -DCMAKE_TOOLCHAIN_FILE=toolchain.cmake \
     -DDTTRSDK_DIR="$DTTRSDK_DIR" \
- && cmake --build build --config debug \
- && test -f build/debug/minimal-mod.dll
+ && cmake --build build --config debug
 
 FROM scratch AS artifact
 
-COPY --from=build /mod/build/debug/minimal-mod.dll /build/debug/minimal-mod.dll
+COPY --from=build /mod/build/debug/*.dll /build/debug/
