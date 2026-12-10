@@ -86,6 +86,12 @@ ${render_type_row(row).strip()}
 % endif
 % endif
 
+% if decomp_constants:
+#if defined(DTTR_SDK_ENABLE_UNSTABLE) || defined(DTTR_PCDOGS_IMPLEMENTATION)
+${decomp_constants}
+#endif
+% endif
+
 #ifndef DTTR_PCDOGS_API
 #define DTTR_PCDOGS_API extern
 #endif

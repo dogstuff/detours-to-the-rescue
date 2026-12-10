@@ -11,6 +11,7 @@ set(DTTR_PCDOGS_GENERATOR_INPUTS
     "${CMAKE_CURRENT_SOURCE_DIR}/scripts/header_template.h.mako"
     "${CMAKE_CURRENT_SOURCE_DIR}/include/dttr_versions.h.in"
     "${CMAKE_CURRENT_SOURCE_DIR}/blueprints/dttr_pcdogs.py"
+    "${CMAKE_CURRENT_SOURCE_DIR}/blueprints/pcdogs_constants.inc"
 )
 
 set(DTTR_SDK_GENERATED_SRC_DIR "${CMAKE_CURRENT_BINARY_DIR}/generated/src")

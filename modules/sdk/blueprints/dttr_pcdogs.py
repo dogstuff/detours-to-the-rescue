@@ -30059,26 +30059,6 @@ stable.enum(
 )
 
 stable.enum(
-    "Audio_PlaybackStatus",
-    enum_value("DTTR_PCDOGS_AUDIO_PLAYBACK_PLAYING", 4),
-    unstable=True,
-)
-
-stable.enum(
-    "Audio_StreamPauseMode",
-    enum_value("DTTR_PCDOGS_AUDIO_STREAM_RESUME", 0),
-    enum_value("DTTR_PCDOGS_AUDIO_STREAM_PAUSE", 1),
-    unstable=True,
-)
-
-stable.enum(
-    "Audio_MilesPreference",
-    enum_value("DTTR_PCDOGS_AUDIO_MILES_PREFERENCE_WAVEOUT", 15),
-    enum_value("DTTR_PCDOGS_AUDIO_MILES_PREFERENCE_STARTUP_OPTION", 33),
-    unstable=True,
-)
-
-stable.enum(
     "Camera_DefinitionMode",
     enum_value("DTTR_PCDOGS_CAMERA_DEFINITION_ENTITY_RELATIVE", 0),
     enum_value("DTTR_PCDOGS_CAMERA_DEFINITION_ABSOLUTE", 1),
@@ -30664,133 +30644,6 @@ stable.enum(
 )
 
 stable.enum(
-    "CRT_SharingMode",
-    enum_value("DTTR_PCDOGS_CRT_SHARE_DENY_READ_WRITE", 0x10),
-    enum_value("DTTR_PCDOGS_CRT_SHARE_DENY_WRITE", 0x20),
-    enum_value("DTTR_PCDOGS_CRT_SHARE_DENY_READ", 0x30),
-    enum_value("DTTR_PCDOGS_CRT_SHARE_DENY_NONE", 0x40),
-    unstable=True,
-)
-
-stable.enum(
-    "CRT_WindowsApiMode",
-    enum_value("DTTR_PCDOGS_CRT_API_UNSELECTED", 0x0),
-    enum_value("DTTR_PCDOGS_CRT_API_WIDE", 0x1),
-    enum_value("DTTR_PCDOGS_CRT_API_ANSI", 0x2),
-    unstable=True,
-)
-
-stable.enum(
-    "CRT_SEHTryLevel",
-    enum_value("DTTR_PCDOGS_CRT_SEH_TRY_NONE", -1),
-    enum_value("DTTR_PCDOGS_CRT_SEH_TRY_PROTECTED", 0),
-    enum_value("DTTR_PCDOGS_CRT_SEH_TRY_MAPPED_BUFFER", 1),
-    unstable=True,
-)
-
-stable.enum(
-    "CRT_SignalAction",
-    enum_value("DTTR_PCDOGS_CRT_SIGNAL_DEFAULT", 0),
-    enum_value("DTTR_PCDOGS_CRT_SIGNAL_IGNORE", 1),
-    enum_value("DTTR_PCDOGS_CRT_SIGNAL_DIE", 5),
-    unstable=True,
-)
-
-stable.enum(
-    "CRT_SignalNumber",
-    enum_value("DTTR_PCDOGS_CRT_SIGNAL_FLOATING_POINT", 8),
-    unstable=True,
-)
-
-stable.enum(
-    "CRT_FloatingException",
-    enum_value("DTTR_PCDOGS_CRT_FPE_INVALID", 129),
-    enum_value("DTTR_PCDOGS_CRT_FPE_DENORMAL", 130),
-    enum_value("DTTR_PCDOGS_CRT_FPE_ZERO_DIVIDE", 131),
-    enum_value("DTTR_PCDOGS_CRT_FPE_OVERFLOW", 132),
-    enum_value("DTTR_PCDOGS_CRT_FPE_UNDERFLOW", 133),
-    enum_value("DTTR_PCDOGS_CRT_FPE_INEXACT", 134),
-    enum_value("DTTR_PCDOGS_CRT_FPE_STACK_CHECK", 138),
-    unstable=True,
-)
-
-stable.enum(
-    "CRT_CodePageSelector",
-    enum_value("DTTR_PCDOGS_CRT_CODEPAGE_OEM", -2),
-    enum_value("DTTR_PCDOGS_CRT_CODEPAGE_ANSI", -3),
-    enum_value("DTTR_PCDOGS_CRT_CODEPAGE_LOCALE", -4),
-    unstable=True,
-)
-
-stable.enum(
-    "CRT_EastAsianCodePage",
-    enum_value("DTTR_PCDOGS_CRT_CODEPAGE_JAPANESE", 932),
-    enum_value("DTTR_PCDOGS_CRT_CODEPAGE_SIMPLIFIED_CHINESE", 936),
-    enum_value("DTTR_PCDOGS_CRT_CODEPAGE_KOREAN", 949),
-    enum_value("DTTR_PCDOGS_CRT_CODEPAGE_TRADITIONAL_CHINESE", 950),
-    unstable=True,
-)
-
-stable.enum(
-    "CRT_EastAsianLocale",
-    enum_value("DTTR_PCDOGS_CRT_LOCALE_JAPANESE", 1041),
-    enum_value("DTTR_PCDOGS_CRT_LOCALE_SIMPLIFIED_CHINESE", 2052),
-    enum_value("DTTR_PCDOGS_CRT_LOCALE_KOREAN", 1042),
-    enum_value("DTTR_PCDOGS_CRT_LOCALE_TRADITIONAL_CHINESE", 1028),
-    unstable=True,
-)
-
-stable.enum(
-    "CRT_FloatingEncodingStatus",
-    enum_value("DTTR_PCDOGS_CRT_FLOAT_NORMAL", 0),
-    enum_value("DTTR_PCDOGS_CRT_FLOAT_UNDERFLOW", 2),
-    enum_value("DTTR_PCDOGS_CRT_FLOAT_OVERFLOW", 1),
-    unstable=True,
-)
-
-stable.enum(
-    "CRT_ApplicationType",
-    enum_value("DTTR_PCDOGS_CRT_APPLICATION_DEFAULT", 0),
-    enum_value("DTTR_PCDOGS_CRT_APPLICATION_CONSOLE", 1),
-    enum_value("DTTR_PCDOGS_CRT_APPLICATION_WINDOWS", 2),
-    unstable=True,
-)
-
-stable.enum(
-    "CRT_ErrorNumber",
-    enum_value("DTTR_PCDOGS_CRT_ERROR_EXEC_FORMAT", 8),
-    enum_value("DTTR_PCDOGS_CRT_ERROR_BAD_DESCRIPTOR", 9),
-    enum_value("DTTR_PCDOGS_CRT_ERROR_ACCESS_DENIED", 13),
-    enum_value("DTTR_PCDOGS_CRT_ERROR_INVALID_ARGUMENT", 22),
-    enum_value("DTTR_PCDOGS_CRT_ERROR_TOO_MANY_FILES", 24),
-    enum_value("DTTR_PCDOGS_CRT_ERROR_NO_SPACE", 28),
-    enum_value("DTTR_PCDOGS_CRT_ERROR_INVALID_MULTIBYTE", 42),
-    unstable=True,
-)
-
-stable.enum(
-    "CRT_RuntimeError",
-    enum_value("DTTR_PCDOGS_CRT_RUNTIME_FLOAT_UNAVAILABLE", 2),
-    enum_value("DTTR_PCDOGS_CRT_RUNTIME_ARGUMENT_SPACE", 8),
-    enum_value("DTTR_PCDOGS_CRT_RUNTIME_ENVIRONMENT_SPACE", 9),
-    enum_value("DTTR_PCDOGS_CRT_RUNTIME_EXIT_TABLE", 24),
-    enum_value("DTTR_PCDOGS_CRT_RUNTIME_STDIO_INIT", 26),
-    enum_value("DTTR_PCDOGS_CRT_RUNTIME_LOWIO_INIT", 27),
-    enum_value("DTTR_PCDOGS_CRT_RUNTIME_HEAP_INIT", 28),
-    enum_value("DTTR_PCDOGS_CRT_RUNTIME_NEWLINE", 252),
-    enum_value("DTTR_PCDOGS_CRT_RUNTIME_BANNER", 255),
-    unstable=True,
-)
-
-stable.enum(
-    "CRT_SeekOrigin",
-    enum_value("DTTR_PCDOGS_CRT_SEEK_BEGIN", 0),
-    enum_value("DTTR_PCDOGS_CRT_SEEK_CURRENT", 1),
-    enum_value("DTTR_PCDOGS_CRT_SEEK_END", 2),
-    unstable=True,
-)
-
-stable.enum(
     "Save_Operation",
     enum_value("DTTR_PCDOGS_SAVE_OPERATION_NONE", 0),
     enum_value("DTTR_PCDOGS_SAVE_OPERATION_READ", 8),
@@ -30910,9 +30763,6 @@ stable.enum(
 
 stable.enum(
     "Config_DefaultKey",
-    enum_value("DTTR_PCDOGS_CONFIG_KEY_ENTER", 13),
-    enum_value("DTTR_PCDOGS_CONFIG_KEY_ESCAPE", 27),
-    enum_value("DTTR_PCDOGS_CONFIG_KEY_SPACE", 32),
     enum_value("DTTR_PCDOGS_CONFIG_KEY_CONTROLLER_ESCAPE", 1014),
     unstable=True,
 )
@@ -31171,19 +31021,6 @@ stable.enum(
 )
 
 stable.type_alias("CRT_PrintfParserState", "uint32_t", unstable=True)
-stable.enum(
-    "CRT_PrintfParserStateValue",
-    enum_value("DTTR_PCDOGS_CRT_PRINTF_LITERAL", 0x0),
-    enum_value("DTTR_PCDOGS_CRT_PRINTF_BEGIN", 0x1),
-    enum_value("DTTR_PCDOGS_CRT_PRINTF_FLAGS", 0x2),
-    enum_value("DTTR_PCDOGS_CRT_PRINTF_WIDTH", 0x3),
-    enum_value("DTTR_PCDOGS_CRT_PRINTF_DOT", 0x4),
-    enum_value("DTTR_PCDOGS_CRT_PRINTF_PRECISION", 0x5),
-    enum_value("DTTR_PCDOGS_CRT_PRINTF_LENGTH", 0x6),
-    enum_value("DTTR_PCDOGS_CRT_PRINTF_CONVERSION", 0x7),
-    unstable=True,
-)
-
 # Game record layouts from dogstuff/decomp b1bebd6 (PC English).
 stable.struct(
     "Actor_CollisionFractionView",
@@ -32261,4 +32098,5 @@ stable.union(
 )
 
 
+CONSTANTS_HEADER = "pcdogs_constants.inc"
 BLUEPRINT = stable

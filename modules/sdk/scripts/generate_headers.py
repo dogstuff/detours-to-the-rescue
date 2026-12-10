@@ -287,6 +287,7 @@ class BlueprintRows:
     globals: list[GlobalRow] = field(default_factory=list)
     xrefs: list[XRefRow] = field(default_factory=list)
     structs: list[object] = field(default_factory=list)
+    constants_header: Path | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -725,6 +726,8 @@ def load_blueprint(path: Path) -> BlueprintRows:
         raise ValueError(f"blueprint module does not define BLUEPRINT: {path}")
 
     blueprint = BlueprintRows()
+    if constants_header := getattr(module, "CONSTANTS_HEADER", None):
+        blueprint.constants_header = path.parent / constants_header
     signature_rows = list(source.signatures)
     function_rows = list(source.functions)
     global_rows = list(source.globals)
@@ -1804,7 +1807,14 @@ def header_h(blueprint: BlueprintRows) -> str:
         template_text,
         filename=str(template_path),
         strict_undefined=True,
-    ).render_unicode(**template_context(header_context(blueprint)))
+    ).render_unicode(
+        decomp_constants=(
+            blueprint.constants_header.read_text().rstrip()
+            if blueprint.constants_header
+            else ""
+        ),
+        **template_context(header_context(blueprint)),
+    )
     text = text.replace(literal_backslash, "\\")
     return "\n".join(line.rstrip() for line in text.splitlines()) + (
         "\n" if text.endswith("\n") else ""

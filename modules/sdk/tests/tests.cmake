@@ -42,6 +42,13 @@ dttr_test_sdk_header(bundle_unstable "${DTTR_SDK_BUNDLE_HEADER}"
     -DDTTR_SDK_ENABLE_UNSTABLE -include d3d.h
 )
 
+dttr_test_sdk_header(decomp_constants "${DTTR_SDK_TEST_SOURCE_DIR}/decomp_constants.c"
+    "-I${DTTR_SDK_GENERATED_INCLUDE_DIR}"
+)
+dttr_test_sdk_header(decomp_constants_unstable "${DTTR_SDK_TEST_SOURCE_DIR}/decomp_constants.c"
+    "-I${DTTR_SDK_GENERATED_INCLUDE_DIR}" -DDTTR_SDK_ENABLE_UNSTABLE -include d3d.h
+)
+
 add_test(
     NAME dttr_pcdogs_generated_headers
     COMMAND ${DTTR_PCDOGS_GENERATOR_COMMAND} --check
