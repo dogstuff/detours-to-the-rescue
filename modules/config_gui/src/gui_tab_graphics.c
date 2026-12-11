@@ -135,6 +135,14 @@ void draw_graphics_tab(const DTTR_ImGuiDialogContext *ctx, config_ui_state *stat
 	);
 	labeled_checkbox(
 		ctx,
+		"Fix Screen Edges",
+		"##fix_screen_edges",
+		&state->config.fix_screen_edges,
+		"Fill the thin background line at the right and bottom edges of the scene.",
+		FIELD_LABEL_STATE(state, fix_screen_edges)
+	);
+	labeled_checkbox(
+		ctx,
 		"Smooth 2D Sprites",
 		"##sprite_smooth",
 		&state->config.sprite_smooth,

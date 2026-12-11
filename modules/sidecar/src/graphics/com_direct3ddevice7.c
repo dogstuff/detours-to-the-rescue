@@ -5,6 +5,7 @@
 #include "graphics_private.h"
 #include <dttr_config.h>
 #include <dttr_log.h>
+#include <dttr_pcdogs.h>
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
@@ -839,6 +840,16 @@ static HRESULT __stdcall d3ddevice7_drawprimitive(
 		float out_z = v[2];
 
 		if (has_rhw) {
+			// Move the game's last pixel index to the outer edge of that pixel.
+			if (state->drawing_scene_polygon) {
+				if (out_x == DTTR_PCDOGS_GRAPHICS_DEFAULT_WIDTH - 1) {
+					out_x = DTTR_PCDOGS_GRAPHICS_DEFAULT_WIDTH;
+				}
+
+				if (out_y == DTTR_PCDOGS_GRAPHICS_DEFAULT_HEIGHT - 1) {
+					out_y = DTTR_PCDOGS_GRAPHICS_DEFAULT_HEIGHT;
+				}
+			}
 			out_x = ((out_x - vp_x) * logical_w) / vp_w;
 			out_y = ((out_y - vp_y) * logical_h) / vp_h;
 			if (fabsf(vp_z_span) > 1.0e-8f) {

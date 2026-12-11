@@ -233,6 +233,7 @@ struct DTTR_BackendState {
 	DWORD stage_alpha_arg2;
 	/// Nonzero while drawing sprites with PS1 vertex colors (0x80 is full brightness).
 	uint32_t ps1_brightness_depth;
+	bool drawing_scene_polygon;
 	int viewport_x;
 	int viewport_y;
 	int viewport_w;

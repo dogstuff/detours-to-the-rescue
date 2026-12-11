@@ -42,7 +42,23 @@ static const DTTR_PCDOGS_T_Patch_Spec graphics_byte_patches[] = {
 static DTTR_Core_PatchGroup *graphics_import_thunk_patch_group;
 static DTTR_Core_PatchGroup *graphics_byte_patch_group;
 static DTTR_Core_PatchGroup *graphics_ps1_brightness_patch_group;
+static DTTR_Core_PatchGroup *screen_edges_patch_group;
 static DTTR_Core_PatchGroup *skinned_projection_group;
+
+static DTTR_PCDOGS_F_Graphics_DrawQuad_proto draw_quad_original;
+
+// Both the clipped triangle fan and the direct draw can share a scene vertex at the edge.
+static int32_t __cdecl draw_scene_polygon(
+	DTTR_PCDOGS_T_Graphics_PolygonBatchRecord *batch
+) {
+	const bool was_drawing_scene_polygon = dttr_backend.drawing_scene_polygon;
+	dttr_backend.drawing_scene_polygon = true;
+
+	const int32_t result = draw_quad_original(batch);
+
+	dttr_backend.drawing_scene_polygon = was_drawing_scene_polygon;
+	return result;
+}
 
 // Lazily creates the DirectDraw 7 facade that satisfies the game's renderer bootstrap.
 static DTTR_Graphics_COM_DirectDraw7 *get_or_create_ddraw7() {
@@ -170,6 +186,23 @@ bool dttr_graphics_hooks_init(const DTTR_Mods_Context *ctx) {
 		}
 	}
 
+	if (dttr_config.fix_screen_edges) {
+		const DTTR_PCDOGS_T_Patch_Spec patch = DTTR_PCDOGS_F_Graphics_DrawQuad->PatchSpec(
+			true,
+			draw_scene_polygon,
+			&draw_quad_original
+		);
+		if (!dttr_sidecar_install_pcdogs_patch_group(
+				ctx,
+				"sidecar/screen-edges",
+				&patch,
+				1,
+				&screen_edges_patch_group
+			)) {
+			DTTR_LOG_WARN("Screen edge fix unavailable");
+		}
+	}
+
 	if (dttr_config.sprite_ps1_brightness
 		&& !dttr_ps1_brightness_install(ctx, &graphics_ps1_brightness_patch_group)) {
 		DTTR_LOG_WARN("PS1 sprite brightness fix unavailable; using PC brightness");
@@ -181,6 +214,7 @@ bool dttr_graphics_hooks_init(const DTTR_Mods_Context *ctx) {
 // Releases DirectDraw facade state after graphics patches are removed.
 void dttr_graphics_hooks_cleanup(const DTTR_Mods_Context *ctx) {
 	DTTR_Core_PatchGroupRelease(&graphics_ps1_brightness_patch_group);
+	DTTR_Core_PatchGroupRelease(&screen_edges_patch_group);
 	DTTR_Core_PatchGroupRelease(&graphics_byte_patch_group);
 	DTTR_Core_PatchGroupRelease(&skinned_projection_group);
 	DTTR_Core_PatchGroupRelease(&graphics_import_thunk_patch_group);

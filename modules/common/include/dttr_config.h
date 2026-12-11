@@ -136,6 +136,7 @@ typedef struct {
 	DTTR_VertexPrecision vertex_precision;
 	bool sprite_smooth;
 	bool sprite_ps1_brightness;
+	bool fix_screen_edges;
 	SDL_GPUFilter present_filter;
 	int window_width;
 	int window_height;

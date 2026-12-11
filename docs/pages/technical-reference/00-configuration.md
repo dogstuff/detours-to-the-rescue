@@ -41,6 +41,7 @@ Set string fields to `null` to clear them. DttR treats unknown or mistyped scala
     "msaa_samples": 2,
     "generate_texture_mipmaps": true,
     "vertex_precision": "native",
+    "fix_screen_edges": true,
     "sprite_smooth": true,
     "sprite_ps1_brightness": true,
     "fullscreen": false
@@ -102,6 +103,10 @@ Mod settings are stored by stable SDK `mod_id`. Each entry has a `schema_version
   }
 }
 ```
+
+## Fix Screen Edges
+
+`graphics.fix_screen_edges` extends scene polygons to the right and bottom screen edges. Enabled by default. Disable **Fix Screen Edges** in the Graphics tab to restore the original one-pixel border.
 
 ## PS1 Sprite Brightness
 
