@@ -29,6 +29,11 @@ HRESULT __stdcall dttr_hook_directdraw_enumerate_ex_a_callback(
 	DWORD dwFlags
 );
 
+bool dttr_skinned_projection_install(
+	const DTTR_Mods_Context *ctx,
+	DTTR_Core_PatchGroup **group
+);
+
 // This declaration installs the graphics hook group.
 bool dttr_graphics_hooks_init(const DTTR_Mods_Context *ctx);
 

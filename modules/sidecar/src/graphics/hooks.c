@@ -41,6 +41,7 @@ static const DTTR_PCDOGS_T_Patch_Spec graphics_byte_patches[] = {
 
 static DTTR_Core_PatchGroup *graphics_import_thunk_patch_group;
 static DTTR_Core_PatchGroup *graphics_byte_patch_group;
+static DTTR_Core_PatchGroup *skinned_projection_group;
 
 // Lazily creates the DirectDraw 7 facade that satisfies the game's renderer bootstrap.
 static DTTR_Graphics_COM_DirectDraw7 *get_or_create_ddraw7() {
@@ -153,6 +154,10 @@ bool dttr_graphics_hooks_init(const DTTR_Mods_Context *ctx) {
 	}
 
 	if (dttr_config.vertex_precision == DTTR_VERTEX_PRECISION_SUBPIXEL) {
+		if (!dttr_skinned_projection_install(ctx, &skinned_projection_group)) {
+			return false;
+		}
+
 		if (!dttr_sidecar_install_pcdogs_patch_group(
 				ctx,
 				"sidecar/graphics-byte-patch",
@@ -170,6 +175,7 @@ bool dttr_graphics_hooks_init(const DTTR_Mods_Context *ctx) {
 // Releases DirectDraw facade state after graphics patches are removed.
 void dttr_graphics_hooks_cleanup(const DTTR_Mods_Context *ctx) {
 	DTTR_Core_PatchGroupRelease(&graphics_byte_patch_group);
+	DTTR_Core_PatchGroupRelease(&skinned_projection_group);
 	DTTR_Core_PatchGroupRelease(&graphics_import_thunk_patch_group);
 
 	if (!graphics_hook_ddraw7) {

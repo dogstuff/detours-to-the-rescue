@@ -25,9 +25,7 @@ static const char *const PRESENT_FILTER_TOOLTIPS[] = {
 
 static const char *const VERTEX_PRECISION_TOOLTIPS[] = {
 	"Game's original vertex coordinate precision.",
-	"Subpixel vertex coordinates for smoother 3D movement.\n\nNOTE: Subpixel mode "
-	"may make certain seams between polygons on the puppy models visible at higher "
-	"resolutions.",
+	"Subpixel vertex coordinates for smoother 3D movement.",
 };
 
 static const char *TOOLTIP_GRAPHICS_API = "GPU backend. Default: auto.";

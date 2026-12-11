@@ -47,10 +47,12 @@ space-separated hexadecimal byte format with `?` bytes as mask wildcards.
 
 ### Subpixel Vertex Precision Byte Patches
 
-DttR installs these patches only when `vertex_precision` is `subpixel`. When
-logical scaling is active, the sidecar also expands transformed opaque triangle
-meshes slightly on the CPU before backend submission. That small overlap hides
-subpixel cracks between adjacent mesh pieces.
+DttR installs these patches only when `vertex_precision` is `subpixel`. For
+skinned meshes, the sidecar caches the view-space position of each vertex
+attached to a single bone at full Q12 weight. At the join between a rigid part
+and the skinned surface, the latter uses the same view-space position
+for clipping and projection. Reconstructing it from the intermediate 16-bit
+position can otherwise open a seam during animation.
 
 | Site                                | Signature                                                                                            | Bytes                                                       | Effect                                                                                              |
 |-------------------------------------|------------------------------------------------------------------------------------------------------|-------------------------------------------------------------|-----------------------------------------------------------------------------------------------------|
