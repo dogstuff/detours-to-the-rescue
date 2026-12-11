@@ -25,6 +25,9 @@ nav = [
     { "Installing Mods" = "user-guide/installing-mods.md" },
     { "Troubleshooting" = "user-guide/troubleshooting.md" },
   ] },
+  { "Community Mods" = [
+    "community-mods/index.md",
+  ] },
   { "Modding SDK" = [
     { "Creating Mods in C" = [
       { "Project Setup" = "modding-sdk/00-project-setup.md" },
