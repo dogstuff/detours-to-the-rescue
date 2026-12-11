@@ -26,7 +26,6 @@ This is sometimes necessary, but the rest of your mod should use typed helpers w
 
 ## Untyped Helpers
 
-Use these SDK helpers only when no SDK wrapper exists for the game symbol you need:
+Every catalogued function has a `DTTR_PCDOGS_SYMBOL_FUNCTION_ID_*` identifier. Use `DTTR_PCDOGS_SymbolFunctionResolve(...)` with that ID to look up its address, including functions without typed wrappers. Unstable symbols require `DTTR_SDK_ENABLE_UNSTABLE`.
 
-- `DTTR_PCDOGS_FunctionResolve(...)`
-- `DTTR_PCDOGS_DataResolve(...)`
+`DTTR_PCDOGS_FunctionResolve(...)` takes a `DTTR_PCDOGS_FUNCTION_*` ID. For globals, use `DTTR_PCDOGS_DataResolve(...)`.

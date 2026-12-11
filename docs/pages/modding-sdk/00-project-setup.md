@@ -242,8 +242,8 @@ Choose the tab for the system you are building on. Each tab includes the full se
     podman rm "$container_id"
     ```
 
-The DLL filename uses the mod name and version from `project(...)` in `CMakeLists.txt` and the ABI version from the selected SDK. With the template defaults and SDK ABI 4, the debug build produces:
+The DLL filename uses the mod name and version from `project(...)` in `CMakeLists.txt` and the ABI version from the selected SDK. With the template defaults and SDK ABI 5, the debug build produces:
 
 ```text
-build/debug/minimal-v0.1.0-abiv4.dll
+build/debug/minimal-v0.1.0-abiv5.dll
 ```

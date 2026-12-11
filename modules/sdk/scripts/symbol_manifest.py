@@ -107,10 +107,10 @@ class DataResolver(ManifestModel):
 
 
 class ComputedFunction(ManifestModel):
-    id: StrictInt = Field(ge=0)
+    id: StrictInt | None = Field(ge=0)
     symbol_index: StrictInt = Field(ge=0)
     name: StrictStr
-    accessor: StrictStr
+    accessor: StrictStr | None
     prototype: FunctionPrototype
     builds: list[Build]
     callable: StrictBool
@@ -119,7 +119,7 @@ class ComputedFunction(ManifestModel):
     patch_sizes: PatchSizes
     docs: StrictStr | None = None
     unstable: StrictBool
-    sdk_id: StrictStr
+    sdk_id: StrictStr | None
     symbol_id: StrictStr
 
 

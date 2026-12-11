@@ -162,6 +162,7 @@ class FunctionRow:
     calling_convention: object
     callable: bool
     public: bool
+    public_id: int | None
     required: object
     match_offset: int
     pattern: str
@@ -172,7 +173,7 @@ class FunctionRow:
     typed: TypedFunction | None = None
     symbol_id: str = ""
     index: int = 0
-    public_index: int = 0
+    public_index: int | None = None
     supported_builds: object = "all"
 
 
@@ -340,7 +341,6 @@ class HeaderContext:
     xrefs: list[XRefRow]
     signature_entries: list[SignatureEntry]
     public_functions: list[FunctionRow]
-    hidden_functions: list[FunctionRow]
     typed_function_rows: list[TypedFunctionRow]
     param_decl: Callable[[object], str]
     c_type: Callable[[object], str]
@@ -608,6 +608,7 @@ def function_entry(
         calling_convention=row.cc,
         callable=row.callable,
         public=row.public,
+        public_id=row.public_id,
         required=row.required,
         match_offset=row.match_offset,
         pattern=row.pattern,
@@ -687,13 +688,21 @@ def attach_symbol_metadata(blueprint: BlueprintRows) -> None:
         row.global_symbol = global_symbol_ids[row.global_name]
         row.function_symbol = function_symbol(row.function)
 
-    public_function_index = 0
+    # Promoted functions take new ABI slots. Keep the original functions' IDs.
+    public_rows = public_function_rows(blueprint.functions)
+    pinned_ids = [row.public_id for row in public_rows if row.public_id is not None]
+    reserved = set(pinned_ids)
+    slots = range(len(public_rows))
+    if len(reserved) != len(pinned_ids) or not reserved.issubset(slots):
+        raise ValueError("duplicate or out-of-range public function ID")
+    available_ids = (i for i in slots if i not in reserved)
+    for row in public_rows:
+        row.public_index = (
+            row.public_id if row.public_id is not None else next(available_ids)
+        )
+
     for index, row in enumerate(blueprint.functions):
         row.index = index
-        if row.public:
-            row.public_index = public_function_index
-            public_function_index += 1
-
         row.supported_builds = row.required
 
     for public_data_index, row in enumerate(blueprint.globals):
@@ -1384,13 +1393,11 @@ def template_signature_entries(
 def public_function_rows(functions: list[FunctionRow]) -> list[FunctionRow]:
     """Return functions exposed through the public generated facade."""
 
-    return [row for row in functions if row.public]
-
-
-def hidden_function_rows(functions: list[FunctionRow]) -> list[FunctionRow]:
-    """Return private function symbols kept out of the public facade."""
-
-    return [row for row in functions if not row.public]
+    return [
+        row
+        for row in functions
+        if row.public and row.callable and row.typed and row.typed.callable
+    ]
 
 
 WRITE_POLICY_ENUM = {
@@ -1761,7 +1768,6 @@ def header_context(blueprint: BlueprintRows) -> HeaderContext:
             explicit_names,
         ),
         public_functions=public_functions,
-        hidden_functions=hidden_function_rows(blueprint.functions),
         typed_function_rows=typed_function_template_rows(
             public_functions,
             explicit_signature_names=explicit_names,

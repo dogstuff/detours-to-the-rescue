@@ -112,10 +112,13 @@ def check_manifest_counts(manifest: JsonObject, actual_counts: dict[str, int]) -
         )
 
 
-def manifest_public_function_count(manifest: JsonObject) -> int:
+def manifest_public_function_count(manifest: JsonObject, header: str) -> int:
     symbols = manifest.get("symbols")
     expect(isinstance(symbols, dict), "top-level symbols must be an object")
 
+    symbol_ids = dict(
+        re.findall(r"^\s*(DTTR_PCDOGS_SYMBOL_FUNCTION_ID_\w+)\s*=\s*(\d+),", header, re.MULTILINE)
+    )
     sdk_ids: list[int] = []
     for name, entry in symbols.items():
         if not isinstance(entry, dict) or "function" not in entry:
@@ -125,11 +128,19 @@ def manifest_public_function_count(manifest: JsonObject) -> int:
         expect(isinstance(function, dict), f"symbols.{name}.function must be an object")
         sdk = function.get("sdk")
         expect(isinstance(sdk, dict), f"symbols.{name}.function.sdk must be an object")
+        expect(
+            symbol_ids.get(sdk.get("symbol_id")) == str(sdk["symbol_index"]),
+            f"{name} symbol ID missing or mismatched in public header",
+        )
         sdk_id = sdk.get("id")
+        expect(
+            (sdk_id is not None) == function["callable"],
+            f"{name} typed wrapper availability differs from callable flag",
+        )
         if sdk_id is None:
             expect(
                 "accessor" not in sdk and "sdk_id" not in sdk,
-                f"symbols.{name}.function private sdk metadata exposes public fields",
+                f"symbols.{name}.function non-callable symbol exposes typed wrapper fields",
             )
             continue
 
@@ -194,7 +205,7 @@ def main() -> int:
     check_supported_builds(manifest)
     actual_counts = check_symbol_shape(manifest)
     check_manifest_counts(manifest, actual_counts)
-    public_functions = manifest_public_function_count(manifest)
+    public_functions = manifest_public_function_count(manifest, header)
     check_header_counts(actual_counts, public_functions, header)
     SymbolManifest.model_validate(manifest)
 

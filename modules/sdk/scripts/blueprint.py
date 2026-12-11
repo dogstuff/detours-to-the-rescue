@@ -255,6 +255,7 @@ class Function(FrozenBlueprintModel):
     cc: CallingConvention = CallingConvention.CDECL
     callable: StrictBool = True
     public: StrictBool = True
+    public_id: StrictInt | None = None
     hook: Hook = Field(default_factory=lambda: Hook(patch_size=5))
     required: Required = Required.ALL
     typed: TypedFunction | None = None
@@ -419,6 +420,7 @@ class Blueprint(BlueprintModel):
         cc: CallingConvention = CallingConvention.CDECL,
         callable: bool = True,
         public: bool = True,
+        public_id: int | None = None,
         hook: HookLike = 5,
         required: Required = Required.ALL,
         ret: str = "uintptr_t",
@@ -446,6 +448,7 @@ class Blueprint(BlueprintModel):
             cc=cc,
             callable=callable,
             public=public,
+            public_id=public_id,
             hook=hook_row,
             required=required,
             typed=typed_row,

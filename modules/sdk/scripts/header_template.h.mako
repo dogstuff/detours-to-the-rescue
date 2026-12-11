@@ -229,7 +229,7 @@ enum {
 
 /// Function symbol identifiers.
 typedef enum DTTR_PCDOGS_T_Symbol_Function_ID {
-% for row in public_functions:
+% for row in functions:
 % if row.unstable:
 #if defined(DTTR_SDK_ENABLE_UNSTABLE) || defined(DTTR_PCDOGS_IMPLEMENTATION)
 % endif
@@ -429,15 +429,6 @@ DTTR_Result DTTR_PCDOGS_PatchGroup_Install(
 
 #ifdef DTTR_PCDOGS_IMPLEMENTATION
 
-% if hidden_functions:
-// Internal implementation-only function identifiers.
-enum {
-% for row in hidden_functions:
-	DTTR_PCDOGS_SYMBOL_FUNCTION_ID_${row.symbol_id} = ${row.index},
-% endfor
-};
-
-% endif
 // PCDOGS signature rows.
 #ifndef DTTR_PCDOGS_SIGNATURE_ROWS_DEF
 #define DTTR_PCDOGS_SIGNATURE_ROWS_DEF

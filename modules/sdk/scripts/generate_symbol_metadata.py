@@ -81,6 +81,7 @@ BLUEPRINT_DERIVED_KEYS = {
     "match_offset",
     "pattern",
     "public",
+    "public_id",
     "required",
     "supported_builds",
     "typed",
@@ -95,7 +96,6 @@ SDK_FIELD_NAMES = (
     ("symbol_id", "symbol_id"),
     ("sdk_name", "name"),
 )
-PRIVATE_FUNCTION_SDK_FIELDS = {"id", "accessor", "sdk_id"}
 
 
 def parse_args() -> argparse.Namespace:
@@ -234,10 +234,10 @@ def computed_function(row: object) -> ComputedFunction:
         raise ValueError(f"function is missing typed metadata: {row.name}")
 
     return ComputedFunction(
-        id=int(row.public_index),
+        id=row.public_index,
         symbol_index=int(row.index),
         name=str(row.name),
-        accessor=function_accessor(row.name),
+        accessor=function_accessor(row.name) if row.public_index is not None else None,
         prototype=FunctionPrototype(
             return_type=c_type(typed.return_type),
             params=[param_metadata(param) for param in typed.params],
@@ -254,7 +254,7 @@ def computed_function(row: object) -> ComputedFunction:
         ),
         docs=doc_text(symbol_doc(SymbolDocKind.FUNCTION, row)),
         unstable=bool(row.unstable),
-        sdk_id=f"DTTR_PCDOGS_FUNCTION_{row.symbol_id}",
+        sdk_id=f"DTTR_PCDOGS_FUNCTION_{row.symbol_id}" if row.public_index is not None else None,
         symbol_id=f"DTTR_PCDOGS_SYMBOL_FUNCTION_ID_{row.symbol_id}",
     )
 
@@ -356,8 +356,9 @@ def computed_symbols(blueprint: object) -> ComputedSymbols:
 def sdk_payload(row: dict[str, object]) -> dict[str, object]:
     sdk: dict[str, object] = {}
     for source_key, sdk_key in SDK_FIELD_NAMES:
-        if source_key in row:
-            sdk[sdk_key] = row.pop(source_key)
+        value = row.pop(source_key, None)
+        if value is not None:
+            sdk[sdk_key] = value
 
     return sdk
 
@@ -395,10 +396,6 @@ def flattened_symbol_kind(
     row.pop("builds", None)
     normalize_hook_payload(row)
     normalize_calling_convention_payload(row)
-
-    if getattr(blueprint_row, "public", True) is False:
-        for key in PRIVATE_FUNCTION_SDK_FIELDS:
-            row.pop(key, None)
 
     sdk = sdk_payload(row)
     if sdk:

@@ -8407,7 +8407,7 @@ stable.fn(
     "Scene_SubmitSpriteNode",
     "8B 44 24 04 8D 50 6C 8D 48 2C 52 50 89 0D ??",
     hook=0x7,
-    public=False,
+    public_id=695,
     ret="void",
     params=[param("Scene_BillboardNodeView*", "node")],
     doc="Publishes the node world transform and submits its type-7 Graphics_Render_SpriteNodeData payload via Graphics_RenderMeshNode.",
@@ -8419,7 +8419,7 @@ stable.fn(
     "00 6A 00 6A 00 56 E8 ??",
     match=-0x29,
     hook=0x6,
-    public=False,
+    public_id=696,
     ret="void",
     params=[param("Actor_State*", "actor")],
     doc=(
@@ -8434,7 +8434,7 @@ stable.fn(
     "0B 56 F6 C1 02 0F 85 ??",
     match=-0x22,
     hook=0x8,
-    public=False,
+    public_id=697,
     ret="char",
     params=[
         param("Component_TrailObject*", "trail"),
@@ -8638,7 +8638,7 @@ stable.fn(
     "Audio_PlayLevelSoundIndexAtPosition",
     "8B 0D ?? ?? ?? ?? 56 85",
     hook=0x6,
-    public=False,
+    public_id=698,
     ret="void",
     params=[
         param("int32_t", "sound_index"),
@@ -8651,7 +8651,7 @@ stable.fn(
 stable.fn(
     "Audio_StopOrUpdateSoundsAtPosition",
     "A1 ?? ?? ?? ?? 53 55 56 85",
-    public=False,
+    public_id=699,
     ret="void",
     params=[
         param("int32_t", "sound_index_or_mode"),
@@ -8667,7 +8667,7 @@ stable.fn(
     "83 C1 02 89 08 8B 35 ??",
     match=-0x13,
     hook=0x7,
-    public=False,
+    public_id=700,
     ret="void",
     params=[
         param("Entity_State*", "entity"),
@@ -8681,7 +8681,7 @@ stable.fn(
     "Script_OpPollSignal",
     "66 89 54 24 10 50 E8 ??",
     match=-0x5A,
-    public=False,
+    public_id=701,
     ret="void",
     params=[
         param("Entity_State*", "entity"),
@@ -8860,7 +8860,7 @@ stable.fn(
     "Script_OpSetPlayerState",
     "00 88 4F 0C 7D ?? E8 ??",
     match=-0x5A,
-    public=False,
+    public_id=702,
     ret="void",
     params=[
         param("Entity_State*", "entity"),
@@ -8975,7 +8975,7 @@ stable.fn(
     "A4 00 00 00 7D ?? 8B ??",
     match=-0x43,
     hook=0xA,
-    public=False,
+    public_id=703,
     ret="void",
     params=[param("Entity_State*", "entity")],
     doc="Enables child-derived ground orientation after clone initialization clears parent behavior bit 0x4000. Ground-orientation update computes and arms child quaternion state.",
@@ -9057,7 +9057,7 @@ stable.fn(
 stable.fn(
     "Script_OpPauseToggle",
     "A1 ?? ?? ?? ?? 53 33 DB 55",
-    public=False,
+    public_id=704,
     ret="void",
     params=[
         param("Entity_State*", "entity"),
@@ -9072,7 +9072,7 @@ stable.fn(
     "40 01 00 00 51 50 E8 ??",
     match=-0x4B,
     hook=0x6,
-    public=False,
+    public_id=705,
     ret="BOOL",
     params=[
         param("Entity_State*", "entity"),
@@ -9090,7 +9090,7 @@ stable.fn(
     "Camera_UpdateFollow",
     "55 8B EC 83 EC 64 53 56 57 E8 ??",
     hook=0x6,
-    public=False,
+    public_id=706,
     ret="void",
     params=[param("Camera_Runtime*", "camera")],
     doc="Updates the camera, promotes the staging entity/navigation buffer, selects the alternate buffer, and clears its counts before producing next-pass work. Entity bit 0x4 appends to the fixed four-slot active list without a local bounds check.",
@@ -9292,7 +9292,6 @@ stable.fn(
     match=-0x33,
     ret="void",
     params=[param("Actor_State*", "actor")],
-    public=False,
     callable=False,
     doc="Actor-phase slot 3 in the nine-entry table selected by Actor_State+0xC5. Maintains the 16-bit movement countdown, snaps at zero, and conditionally clears Entity flag 0x2000. Indexed callers ignore its return register.",
 )
@@ -9311,7 +9310,6 @@ stable.fn(
             ),
         )
     ],
-    public=False,
     callable=False,
     doc="Preprocess slot 1. Its return value is ignored while it processes input, camera-relative steering, actor velocity, and player record state.",
 )
@@ -9330,7 +9328,6 @@ stable.fn(
             ),
         )
     ],
-    public=False,
     callable=False,
     doc="Actor-phase slot 1 selected by Actor_State+0xC5. Its return value is ignored while it runs input, trail, navigation, animation, audio, collision, and respawn transitions.",
 )
@@ -10864,7 +10861,7 @@ stable.fn(
         "EnumTextureFormats callback. Copies a supported RGB16 or 0xF000-alpha format into the "
         "opaque context and returns HRESULT D3DENUMRET_CANCEL/OK."
     ),
-    public=False,
+    public_id=741,
     unstable=True,
 )
 
@@ -11286,7 +11283,7 @@ stable.fn(
         "EnumZBufferFormats callback. Copies a format whose flags equal 0x400 into the opaque context "
         "and returns HRESULT D3DENUMRET_CANCEL/OK."
     ),
-    public=False,
+    public_id=742,
     unstable=True,
 )
 
@@ -11523,7 +11520,7 @@ stable.fn(
     "Graphics_ConvertSurface565ToBGR24",
     "81 EC 84 00 00 00 55 56 57 B9 1F 00 00 00 33 C0",
     hook=0x6,
-    public=False,
+    public_id=743,
     ret="uint8_t*",
     params=[param("DDraw_IDirectDrawSurface7*", "surface")],
     doc="Locks surface without checking the HRESULT, assumes positive-pitch 640x480 RGB565, and writes 0xE1000 tightly packed BGR24 bytes. Source traversal starts at lpSurface + lPitch*480 and then subtracts one pitch per row, reading logical rows 480 through 1.",
@@ -11551,7 +11548,7 @@ stable.fn(
     "D3D_SetGammaRamp",
     "D9 44 24 04 D8 1D ?? ?? ?? ?? 8B",
     hook=0xA,
-    public=False,
+    public_id=707,
     ret="void",
     params=[param("float", "linear_ramp_scale")],
     doc="Caches linear_ramp_scale, clamps values below 0.1 to 0.1, and replaces direct values above 10.0 with 5.0 before building an equal-channel DDGAMMARAMP. Each channel entry is clamp(i * scale - 1, 0, 65535).",
@@ -11587,7 +11584,6 @@ stable.fn(
     "8B 44 24 08 56 8B 74 24 08 57 8B 88 ?? ?? ?? ?? 8B D1 C1 E2 ??",
     cc=CallingConvention.STDCALL,
     callable=False,
-    public=False,
     ret="HRESULT",
     params=[
         param("DDraw_SurfaceDesc2*", "surface_desc"),
@@ -11604,7 +11600,6 @@ stable.fn(
     "B8 94 2B 00 00 E8 ??",
     cc=CallingConvention.STDCALL,
     callable=False,
-    public=False,
     ret="BOOL",
     params=[
         param("Win32_GUID*", "guid"),
@@ -11623,7 +11618,6 @@ stable.fn(
     cc=CallingConvention.STDCALL,
     hook=0x6,
     callable=False,
-    public=False,
     ret="HRESULT",
     params=[
         param("char*", "device_description"),
@@ -11642,7 +11636,7 @@ stable.fn(
     "08 85 C0 74 08 8B 0D ??",
     match=-0x11,
     hook=0x6,
-    public=False,
+    public_id=708,
     ret="void",
     params=[
         param("D3D_DriverInfo**", "device_list_out"),
@@ -11656,7 +11650,7 @@ stable.fn(
     "D3D_SelectDefaultDevice",
     "8D 4C 24 20 50 51 E8 ??",
     match=-0x32,
-    public=False,
+    public_id=744,
     ret="HRESULT",
     params=[
         param("D3D_DriverInfo**", "selected_device_out"),
@@ -11669,7 +11663,6 @@ stable.fn(
     "D3D_AcceptAnyDevice",
     "B8 01 00 00 00 C3 90 90 90 90 90 90 90 90 90 90 51 68 ??",
     callable=False,
-    public=False,
     ret="HRESULT",
     params=[
         param("DDCAPS*", "driver_caps"),
@@ -11683,7 +11676,7 @@ stable.fn(
     "D3D_EnumerateAndSelectDefaultDevice",
     "51 68 ?? ?? ?? ?? E8 ?? ?? ?? ?? 8D",
     hook=0x6,
-    public=False,
+    public_id=709,
     ret="D3D_DriverInfo*",
     params=[],
     doc="Enumerates and selects the default device while ignoring both results. Failure can return an indeterminate pointer, and repeated calls retain enumeration counters.",
@@ -11799,7 +11792,7 @@ stable.fn(
 stable.fn(
     "Input_SetJoystickAxisRangeProperty",
     "83 EC 18 8B 44 24 20 8B 54 24 28 8B 4C 24 24 89 44 24 08 8B 44 24 1C 89 54 24 14 8D 54 24 00 89 4C 24 10 8B 08 52 6A 04 50",
-    public=False,
+    public_id=745,
     ret="BOOL",
     params=[
         param("DInput_IDirectInputDeviceA*", "device"),
@@ -12670,7 +12663,7 @@ stable.fn(
     "String_GetRuntimeByNegativeIndex",
     "8B 44 24 04 BA ??",
     hook=0x9,
-    public=False,
+    public_id=710,
     ret="char*",
     params=[param("int32_t", "negative_string_id")],
     doc="Resolves dynamic-text token -1 through g_dynamicStringSlot0.",
@@ -12712,7 +12705,7 @@ stable.fn(
     "24 8D ?? ?? ?? ?? B9 ??",
     match=-0x28,
     hook=0x6,
-    public=False,
+    public_id=711,
     ret="void",
     params=[param("int32_t", "level_id"), param("int32_t", "save_index")],
     doc="Loads packed bonus initials or RFF/PR3/RFF/TOB defaults for IDs 27/28/29/31, publishes the selected name through g_dynamicStringSlot0, and unpacks its 6/6/4-bit codes. Shipped levels 28/31 each consume the slot through a type-2 -1 record.",
@@ -14132,7 +14125,7 @@ stable.fn(
     "Collision_CanRegisterHitEvent",
     "5F 5E B0 01 C3 8B 0D ??",
     match=-0x2A,
-    public=False,
+    public_id=746,
     ret="uint8_t",
     params=[
         param(
@@ -14376,7 +14369,7 @@ stable.fn(
     "Actor_UpdateGroundOrientation",
     "0F 00 00 51 53 50 E8 ??",
     match=-0x35,
-    public=False,
+    public_id=747,
     ret="void",
     params=[param("Actor_State*", "actor")],
     doc="Aligns to contact normal. Transient movement/contact bit 0x1000 forces this path and also feeds movement-animation advance.",
@@ -14513,7 +14506,7 @@ stable.fn(
     "Actor_UpdateGroundedState",
     "8B 4C 24 10 8B 44 24 0C 8B 11",
     hook=0x8,
-    public=False,
+    public_id=712,
     ret="void",
     params=[
         param("Actor_State*", "actor"),
@@ -14530,7 +14523,7 @@ stable.fn(
     "8B 5E 78 85 DB 0F 84 ??",
     match=-0xC,
     hook=0x6,
-    public=False,
+    public_id=748,
     ret="int32_t",
     params=[
         param("Actor_State*", "affected_actor"),
@@ -14982,7 +14975,7 @@ stable.fn(
     "Actor_CloneTemplateWithTemplateRelativeFixups",
     "C3 F6 43 65 08 0F 85 ??",
     match=-0x16,
-    public=False,
+    public_id=749,
     ret="Actor_State*",
     params=[
         param(
@@ -15013,7 +15006,7 @@ stable.fn(
     "Actor_AttachToParent",
     "53 55 56 57 8B 7C 24 14 57 E8 ??",
     hook=0x8,
-    public=False,
+    public_id=750,
     ret="Scene_TransformNodePrefix*",
     params=[
         param("Actor_State*", "child_actor"),
@@ -15038,7 +15031,7 @@ stable.fn(
     "7D ?? 89 45 F8 0F 84 ??",
     match=-0x18,
     hook=0x6,
-    public=False,
+    public_id=751,
     ret="void",
     params=[
         param("Actor_State*", "parent_actor"),
@@ -15354,7 +15347,7 @@ stable.fn(
     "Material_LoadAndFixup",
     "8B 4C 24 10 51 50 E8 ??",
     match=-0x74,
-    public=False,
+    public_id=752,
     ret="void",
     params=[
         param(
@@ -15375,7 +15368,7 @@ stable.fn(
     "Material_GetGlobalTextureRefs",
     "8B 0D ?? ?? ?? ?? 85 C9 74 ?? 8B 44 24 04 89",
     hook=0x6,
-    public=False,
+    public_id=753,
     ret="void",
     params=[
         param(
@@ -15892,7 +15885,7 @@ stable.fn(
     "F6 C5 08 75 ?? 50 E8 ??",
     match=-0x1B,
     hook=0x7,
-    public=False,
+    public_id=713,
     ret="void",
     params=[
         param(
@@ -15928,7 +15921,7 @@ stable.fn(
     "8B 16 51 50 52 57 E8 ??",
     match=-0x72,
     hook=0x7,
-    public=False,
+    public_id=754,
     ret="void",
     params=[param("Material_SectionHeader*", "section")],
     doc="Marks textures referenced by type-3 node frames. An earlier O(n^2) pass ORs each value with itself and leaves the state unchanged.",
@@ -15963,7 +15956,7 @@ stable.fn(
     "Audio_FixupSoundDefinitions",
     "30 A8 01 74 0C D1 E8 ??",
     match=-0x22,
-    public=False,
+    public_id=714,
     ret="void",
     params=[
         param(
@@ -15994,7 +15987,7 @@ stable.fn(
     "PKG_LoadEntryAlloc",
     "8B 44 24 04 6A 01 6A 00 50 E8 ??",
     hook=0x6,
-    public=False,
+    public_id=715,
     ret="void*",
     params=[
         param(
@@ -16248,7 +16241,7 @@ stable.fn(
     "Powerup_FilterCollision",
     "83 7C 24 10 FE 75 ?? 8B 44 24 04 8B 88 F4 00 00 00 F6 41 0D 12 74 ??",
     hook=hook(0x0, kind=HookKind.UNSUPPORTED),
-    public=False,
+    public_id=755,
     ret="int32_t",
     params=[
         param("Actor_State*", "powerup_actor"),
@@ -16866,7 +16859,7 @@ stable.fn(
     "55 8B EC 83 EC 4C A1 ??",
     required=Required.EN,
     hook=0x6,
-    public=False,
+    public_id=694,
     ret="void",
     params=[],
     doc="Updates and renders a sentinel-terminated package sprite list without validating its bounds. No known list-bound check protects the 0xAC-byte record selected by link_index.",
@@ -17015,7 +17008,6 @@ stable.fn(
     "C3 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 33 C0 C3 90 90 90 90 90 90 90 90 90 90 90 90 90 8B 4C 24 04",
     hook=hook(0x0, kind=HookKind.UNSUPPORTED),
     callable=False,
-    public=False,
     ret="void",
     params=[
         param(
@@ -17159,7 +17151,7 @@ stable.fn(
     "6A 00 6A 00 E8 ?? ?? ?? ?? 83 C4 08",
     required=Required.EN,
     hook=0x9,
-    public=False,
+    public_id=716,
     ret="uint8_t",
     params=[],
     doc=(
@@ -17187,7 +17179,7 @@ stable.fn(
     "Title_UpdateAndRenderScreen",
     "8B 44 24 04 53 33 DB 83 F8 FF 0F 84 ??",
     required=Required.EN,
-    public=False,
+    public_id=717,
     ret="uint8_t",
     params=[
         param(
@@ -17334,7 +17326,6 @@ stable.fn(
     match=-0x14,
     hook=0xA,
     callable=False,
-    public=False,
     ret="BOOL",
     params=[param("char const*", "format")],
     doc="Formats C varargs into a 256-byte local while the generic formatter uses INT32_MAX as its effective capacity, so expansions over 255 bytes can overwrite the stack. Current internal calls are fixed literals and consume at most 77 bytes including NUL.",
@@ -17357,7 +17348,6 @@ stable.fn(
     match=-0x1C,
     hook=0xA,
     callable=False,
-    public=False,
     ret="void",
     params=[param("char const*", "format")],
     doc="Formats C varargs into a 256-byte local while the generic formatter uses INT32_MAX as its effective capacity, so expansions over 255 bytes can overwrite the stack. Current internal calls consume at most 50 bytes including NUL, even for the %u maximum.",
@@ -17478,7 +17468,7 @@ stable.fn(
     "Window_SetDefaultResolution",
     "C7 05 ?? ?? ?? ?? 80 02",
     hook=0xA,
-    public=False,
+    public_id=718,
     ret="void",
     params=[
         param(
@@ -17640,7 +17630,7 @@ stable.fn(
     "Movie_InitSoundSystem",
     "FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? E8",
     hook=0x6,
-    public=False,
+    public_id=756,
     ret="int32_t",
     params=[param("HWND", "hwnd")],
     doc="Initializes shared DirectSound at priority cooperative level for hwnd. Returns 0 or WINPLAY error 0x3F8.",
@@ -17652,7 +17642,7 @@ stable.fn(
     "Movie_InitVideoSystem",
     "FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? E8",
     hook=0x6,
-    public=False,
+    public_id=757,
     ret="int32_t",
     params=[
         param("HWND", "hwnd"),
@@ -17671,7 +17661,7 @@ stable.fn(
     "Movie_ShutdownMovie",
     "FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? E8",
     hook=0x6,
-    public=False,
+    public_id=758,
     ret="int32_t",
     params=[param("int32_t*", "movie_handle")],
     doc="Shuts down the WINPLAY movie handle passed by pointer and returns imported status.",
@@ -17683,7 +17673,7 @@ stable.fn(
     "Movie_ShutdownVideo",
     "FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? E8",
     hook=0x6,
-    public=False,
+    public_id=759,
     ret="int32_t",
     params=[param("int32_t*", "surface_handle")],
     doc="Shuts down the WINPLAY video-surface handle passed by pointer and returns imported status.",
@@ -17696,7 +17686,7 @@ stable.fn(
     "25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? E8",
     match=-0x7,
     hook=0x6,
-    public=False,
+    public_id=760,
     ret="int32_t",
     params=[param("int32_t*", "sound_handle")],
     doc="Shuts down the WINPLAY sound handle passed by pointer and returns imported status.",
@@ -17719,7 +17709,7 @@ stable.fn(
     "25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? E8",
     match=-0x7,
     hook=0x6,
-    public=False,
+    public_id=761,
     ret="int32_t",
     params=[param("int32_t", "movie_handle")],
     doc="Stops the WINPLAY timer for a movie handle and returns imported status.",
@@ -17742,7 +17732,7 @@ stable.fn(
     "25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? E8",
     match=-0x7,
     hook=0x6,
-    public=False,
+    public_id=762,
     ret="int32_t",
     params=[
         param("int32_t", "surface_handle"),
@@ -17758,7 +17748,7 @@ stable.fn(
     "25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? E8",
     match=-0x7,
     hook=0x6,
-    public=False,
+    public_id=763,
     ret="int32_t",
     params=[
         param("int32_t", "movie_handle"),
@@ -17775,7 +17765,7 @@ stable.fn(
     "25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? E8",
     match=-0x7,
     hook=0x6,
-    public=False,
+    public_id=764,
     ret="int32_t",
     params=[
         param("int32_t*", "sound_handle_out"),
@@ -17805,7 +17795,7 @@ stable.fn(
     "25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? E8",
     match=-0x7,
     hook=0x6,
-    public=False,
+    public_id=765,
     ret="int32_t",
     params=[
         param("HWND", "hwnd"),
@@ -17831,7 +17821,7 @@ stable.fn(
     "25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? E8",
     match=-0x7,
     hook=0x6,
-    public=False,
+    public_id=766,
     ret="int32_t",
     params=[
         param("int32_t*", "surface_handle_out"),
@@ -17870,7 +17860,7 @@ stable.fn(
     "25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? FF 25 ?? ?? ?? ?? E8",
     match=-0x7,
     hook=0x6,
-    public=False,
+    public_id=767,
     ret="int32_t",
     params=[
         param("int32_t*", "movie_handle_out"),
@@ -18087,7 +18077,6 @@ stable.fn(
     "55 8B EC 83 EC 18 DD 05 ??",
     hook=0x6,
     callable=False,
-    public=False,
     ret="int32_t",
     params=[],
     doc="Runs the x87 arithmetic fallback used to detect the Pentium FDIV precision erratum.",
@@ -18099,7 +18088,6 @@ stable.fn(
     "CRT_TestPentiumFdivBug",
     "68 ?? ?? ?? ?? FF 15 ?? ?? ?? ?? 85 C0 74",
     callable=False,
-    public=False,
     ret="int32_t",
     params=[],
     doc="Checks the OS Pentium FDIV-erratum feature flag, falling back to an x87 arithmetic test.",
@@ -18127,7 +18115,6 @@ stable.fn(
     "55 8B EC 80 3D ??",
     hook=0xA,
     callable=False,
-    public=False,
     ret="char*",
     params=[
         param("double const*", "value", doc="Input double to convert."),
@@ -18181,7 +18168,6 @@ stable.fn(
     match=-0x15,
     hook=0xB,
     callable=False,
-    public=False,
     ret="char*",
     params=[
         param("double const*", "value"),
@@ -18278,7 +18264,6 @@ stable.fn(
     "53 51 BB ?? ?? ?? ?? 8B",
     cc=CallingConvention.STDCALL,
     callable=False,
-    public=False,
     hook=0x7,
     ret="void",
     params=[
@@ -18347,7 +18332,6 @@ stable.fn(
     "Mem_InitializeHeapAllocator",
     "68 40 01 00 00 6A 00 FF 35 ??",
     callable=False,
-    public=False,
     ret="int32_t",
     params=[],
     doc="Allocates the custom small-block heap segment table, clears the last-freed segment cache, and initializes segment counters.",
@@ -18401,7 +18385,7 @@ stable.fn(
     "10 40 FF 4D 08 75 ?? ??",
     match=-0x33,
     hook=0x6,
-    public=False,
+    public_id=768,
     ret="char*",
     params=[
         param(
@@ -18430,7 +18414,6 @@ stable.fn(
     match=-0x2D,
     hook=0x6,
     callable=False,
-    public=False,
     ret="BOOL",
     params=[
         param(
@@ -18469,7 +18452,7 @@ stable.callback_type(
 stable.fn(
     "Actor_ReleaseBindings",
     "8B 44 24 04 56 BE 02 00 00 00",
-    public=False,
+    public_id=769,
     ret="void",
     params=[param("Player_ControllerRecordView*", "record")],
     doc="Clears two actor-record binding pointers and decrements each referenced object's refcount when nonzero.",
@@ -18490,7 +18473,7 @@ stable.fn(
     "Bone_InitVertexBufferFromSkin",
     "8B 4C 24 0C 8B 44 24 08",
     hook=0x8,
-    public=False,
+    public_id=719,
     ret="void",
     params=[
         param("Bone_SkinningOwnerView*", "actor"),
@@ -18525,7 +18508,7 @@ stable.fn(
 stable.fn(
     "Graphics_MarkMeshDirty",
     "8B 44 24 04 56 85 C0 74 ?? F6 00 80",
-    public=False,
+    public_id=770,
     ret="void",
     params=[param("Mesh_CmdList*", "cmd_list")],
     doc="Resets each mesh command's progress/state and marks it dirty for reprocessing.",
@@ -18536,7 +18519,7 @@ stable.fn(
     "Input_SetDeviceCooperativeLevel",
     "8B 54 24 0C 8B 44 24 04 52",
     hook=0x8,
-    public=False,
+    public_id=771,
     ret="BOOL",
     params=[
         param("DInput_IDirectInputDeviceA*", "device"),
@@ -18586,7 +18569,7 @@ stable.fn(
     "Level_GetCampaignProgressOrdinal",
     "8B 44 24 04 83 F8 07 7C ??",
     hook=0x7,
-    public=False,
+    public_id=720,
     ret="int32_t",
     params=[param("int32_t", "level_id")],
     doc="Maps campaign level IDs 7-26 to progress ordinals 1-20. Returns -1 for other IDs.",
@@ -18606,7 +18589,7 @@ stable.fn(
 stable.fn(
     "Material_FindIndex",
     "8B 44 24 04 55 56 57 85 C0",
-    public=False,
+    public_id=772,
     ret="int32_t",
     params=[
         param("Material_SectionHeader*", "section"),
@@ -18643,7 +18626,7 @@ stable.fn(
 stable.fn(
     "Collision_GetCooldownFrames",
     "B8 0F 00 00 00 C3 90 90",
-    public=False,
+    public_id=773,
     ret="int32_t",
     params=[param("Actor_State*", "actor")],
     doc="Returns the fixed 15-frame cooldown. Actor is ignored.",
@@ -18674,7 +18657,6 @@ stable.fn(
     "Actor_HandleNullDamage",
     "33 C0 C3 90 90 90 90 90 90 90 90 90 90 90 90 90 8B 44 24 04 8B 88 F4 00 00 00 8B 41 2C C3",
     callable=False,
-    public=False,
     hook=hook(0x0, kind=HookKind.UNSUPPORTED),
     ret="int32_t",
     params=[param("Actor_State*", "actor")],
@@ -18696,7 +18678,7 @@ stable.fn(
     "Component_CheckHeightConstraint",
     "8B 44 24 08 8B 40 04 85 C0",
     hook=0x7,
-    public=False,
+    public_id=774,
     ret="BOOL",
     params=[
         param("Actor_State*", "actor"),
@@ -18710,7 +18692,7 @@ stable.fn(
     "Component_GetMovementSpeedLimitQ12",
     "8B 44 24 04 85 C0 75 ?? C3 8B 40 08",
     hook=0x6,
-    public=False,
+    public_id=775,
     ret="int32_t",
     params=[param("Component_MovementParametersView*", "comp")],
     doc="Returns the movement speed limit in Q12, or zero for null input.",
@@ -18721,7 +18703,7 @@ stable.fn(
     "Component_GetMovementTurnStep",
     "8B 44 24 04 85 C0 75 ?? C3 66 8B 40 20",
     hook=0x6,
-    public=False,
+    public_id=776,
     ret="int16_t",
     params=[param("Component_MovementParametersView*", "comp")],
     doc="Returns the signed movement turn step, or zero for null input.",
@@ -18732,7 +18714,7 @@ stable.fn(
     "Component_GetMovementAccelerationQ12",
     "8B 44 24 04 85 C0 75 ?? C3 8B 40 0C",
     hook=0x6,
-    public=False,
+    public_id=777,
     ret="int32_t",
     params=[param("Component_MovementParametersView*", "comp")],
     doc="Returns movement acceleration in Q12, or zero for null input.",
@@ -18753,7 +18735,7 @@ stable.fn(
     "ComponentCollision_ResolveReferenceActor",
     "8B 44 24 0C 56 85 C0 74 ?? 8B 4C 24 08 33 D2 66 8B 51 04 3B D0 74 ??",
     hook=0x5,
-    public=False,
+    public_id=778,
     ret="int32_t",
     params=[
         param("Component_CollisionRecord*", "collision_records"),
@@ -18769,7 +18751,7 @@ stable.fn(
     "Collision_CheckEnemyCanBeHit",
     "8B 44 24 08 80 78 64 04 75 ?? 80 78 67 0B 77 ?? 83 C8 FF C3 33 C0 C3",
     hook=0x8,
-    public=False,
+    public_id=779,
     ret="int32_t",
     params=[
         param("Component_ProjectileActorView*", "comp"),
@@ -18783,7 +18765,7 @@ stable.fn(
     "Collision_CheckLineSphereIntersection",
     "55 8B EC 83 EC 10 8B 45 08 8B 4D 14 53 56 0F BF 90 AA 00 00 00 03 CA 8B 75 0C 0F AF C9",
     hook=0x6,
-    public=False,
+    public_id=780,
     ret="uint8_t",
     params=[
         param("Actor_State*", "actor"),
@@ -18799,7 +18781,7 @@ stable.fn(
     "Collision_CalculateImpactContactData",
     "55 8B EC 83 EC 10 53 8B 5D 18",
     hook=0x6,
-    public=False,
+    public_id=781,
     ret="void",
     params=[
         param("Actor_State*", "actor"),
@@ -18819,7 +18801,7 @@ stable.fn(
     "Actor_UpdateWorldRenderPosition",
     "55 8B EC 83 EC 08 8B 45 08",
     hook=0x6,
-    public=False,
+    public_id=782,
     ret="void",
     params=[param("Actor_State*", "actor")],
     doc="Updates world_render_pos through a class-specific, allocation-relative Actor +0xC8 pointer to Scene_Node-compatible local_pos. Other layouts use +0xCA as animation frame count.",
@@ -18830,7 +18812,7 @@ stable.fn(
     "Collision_ResolveActorToActorCollision",
     "55 8B EC 81 EC A4 00 00 00 8B 45 0C 8B 55 08 66 8B 88 CE 00 00 00 66 3B 8A CE 00 00 00",
     hook=0x9,
-    public=False,
+    public_id=783,
     ret="void",
     params=[
         param("Actor_State*", "actor_a"),
@@ -18849,7 +18831,7 @@ stable.fn(
     "Actor_ApplyDamageScaling",
     "55 8B EC 8B 45 08 56 8B 75 0C",
     hook=0x6,
-    public=False,
+    public_id=784,
     ret="void",
     params=[
         param("Actor_State*", "actor"),
@@ -18866,7 +18848,7 @@ stable.fn(
 stable.fn(
     "Audio_ReleaseSoundHandle",
     "8B 44 24 04 56 8D 34 80",
-    public=False,
+    public_id=785,
     ret="void",
     params=[param("int32_t", "slot_index")],
     doc="Stops and ends an active Miles sample, then clears its cached playback rate.",
@@ -18877,7 +18859,7 @@ stable.fn(
     "Actor_ResetAnimationChains",
     "8B 44 24 04 33 C9 33 D2 8A 88 BA 00 00 00",
     hook=0x6,
-    public=False,
+    public_id=786,
     ret="void",
     params=[param("Actor_State*", "actor")],
     doc="Resets byte flags and 16-bit cursors in each 0x20-byte actor trail record.",
@@ -18888,7 +18870,7 @@ stable.fn(
     "Actor_ResetComponentAnimations",
     "8B 44 24 04 33 C9 33 D2 8A 88 BB 00 00 00",
     hook=0x6,
-    public=False,
+    public_id=787,
     ret="void",
     params=[param("Actor_State*", "actor")],
     doc="Clears two 16-bit animation fields in each 0x28-byte actor component record.",
@@ -18925,7 +18907,7 @@ stable.fn(
     "Material_MarkSharedTextureReference",
     "8B 44 24 04 8B 54 24 0C",
     hook=0x8,
-    public=False,
+    public_id=721,
     ret="void",
     params=[
         param("Material_SectionLoadView*", "section"),
@@ -18973,7 +18955,7 @@ stable.fn(
 stable.fn(
     "Math_AsinRatioFP12",
     "8B 44 24 08 56 57 8B 7C 24 0C",
-    public=False,
+    public_id=722,
     ret="int32_t",
     params=[
         param("int32_t", "numerator"),
@@ -18987,7 +18969,7 @@ stable.fn(
     "UI_CompareSpriteDepth",
     "8B 44 24 04 33 D2 8B 08",
     hook=0x6,
-    public=False,
+    public_id=723,
     ret="int32_t",
     params=[
         param("PKG_SpriteEntry*const*", "lhs"),
@@ -19035,7 +19017,7 @@ stable.fn(
     "Input_SetKeyDown",
     "8B 44 24 04 25 FF 00 00 00 C6 80 ?? ?? ?? ?? 01",
     hook=0x9,
-    public=False,
+    public_id=724,
     ret="void",
     params=[param("uint8_t", "scan_code")],
     doc="Marks one raw 8-bit scan-code slot as pressed in the engine input-state buffer.",
@@ -19045,7 +19027,7 @@ stable.fn(
 stable.fn(
     "CRT_InitializeFloatingPoint",
     "E8 ?? ?? ?? ?? E8 ?? ?? ?? ?? A3 ?? ?? ?? ?? E8 ?? ?? ?? ?? DB E2 C3",
-    public=False,
+    public_id=788,
     ret="void",
     params=[],
     doc="Initializes CRT floating-format dispatch and records whether the CPU has the Pentium FDIV precision erratum.",
@@ -19055,7 +19037,7 @@ stable.fn(
 stable.fn(
     "CRT_InitFloatFormatDispatch",
     "B8 ?? ?? ?? ?? C7 05 ?? ?? ?? ?? ?? ?? ?? ?? A3 ?? ?? ?? ?? C7 05 ?? ?? ?? ?? ?? ?? ?? ?? C7 05 ?? ?? ?? ?? ?? ?? ?? ??",
-    public=False,
+    public_id=789,
     ret="void",
     params=[],
     doc="Installs the CRT function-pointer dispatch table used by printf-style floating conversion.",
@@ -19067,7 +19049,6 @@ stable.fn(
     "55 8B EC 83 EC 20 8B 45 08 56 89 45 E8",
     hook=0x6,
     required=Required.EN,
-    public=False,
     callable=False,
     ret="int32_t",
     params=[
@@ -19083,7 +19064,6 @@ stable.fn(
     "CRT_Setjmp3",
     "8B 54 24 04 89 2A 89 5A 04 89 7A 08 89 72 0C 89 62 10 8B 04 24 89 42 14 C7 42 20 30 32 43 56",
     callable=False,
-    public=False,
     hook=hook(0x0, kind=HookKind.UNSUPPORTED),
     ret="int32_t",
     params=[
@@ -19100,7 +19080,6 @@ stable.fn(
     "8B 5C 24 04 8B 2B 8B 73 18",
     hook=0x6,
     required=Required.EN,
-    public=False,
     callable=False,
     ret="void",
     params=[
@@ -19124,7 +19103,7 @@ stable.fn(
 stable.fn(
     "CRT_FlushAll",
     "6A 01 E8 ?? ?? ?? ?? 59 C3 53 56 57",
-    public=False,
+    public_id=725,
     hook=0x7,
     ret="int32_t",
     params=[],
@@ -19135,7 +19114,7 @@ stable.fn(
 stable.fn(
     "File_FlushAllCRT",
     "53 56 57 33 F6 33 DB 33 FF",
-    public=False,
+    public_id=790,
     ret="int32_t",
     params=[param("int32_t", "flush_mode")],
     doc="Scans the CRT FILE table. Mode 1 flushes all active streams and counts successes. Mode 0 flushes writable streams and records failures.",
@@ -19146,7 +19125,6 @@ stable.fn(
     "File_WriteCRTFileFormat",
     "55 8B EC 56 57 FF 75 08",
     required=Required.EN,
-    public=False,
     callable=False,
     ret="int32_t",
     params=[
@@ -19163,7 +19141,6 @@ stable.fn(
     "53 56 BE ?? ?? ?? ?? 57 56 E8 ?? ?? ?? ?? 8B F8",
     hook=0x7,
     required=Required.EN,
-    public=False,
     callable=False,
     ret="int32_t",
     params=[param("char const*", "format")],
@@ -19176,7 +19153,7 @@ stable.fn(
     "CRT_OnExit",
     "56 FF 35 ?? ?? ?? ?? E8 ?? ?? ?? ?? 8B 15 ?? ?? ?? ?? 59 8B 0D ?? ?? ?? ??",
     hook=0x7,
-    public=False,
+    public_id=791,
     ret="CRT_ExitCallback",
     params=[param("CRT_ExitCallback", "callback")],
     doc=(
@@ -19190,7 +19167,7 @@ stable.fn(
     "CRT_AtExit",
     "FF 74 24 04 E8 ?? ?? ?? ?? F7 D8 1B C0",
     hook=0x9,
-    public=False,
+    public_id=792,
     ret="int32_t",
     params=[param("CRT_ExitCallback", "callback")],
     doc="Registers callback through CRT_OnExit and maps non-NULL result to 0, NULL to -1.",
@@ -19200,7 +19177,7 @@ stable.fn(
 stable.fn(
     "CRT_AtExitInit",
     "68 80 00 00 00 E8 ?? ?? ?? ?? 85 C0",
-    public=False,
+    public_id=793,
     ret="void",
     params=[],
     doc="Allocates the initial 0x80-byte callback table, clears its first slot, and sets the base and next pointers. Aborts with runtime error 0x18 if allocation fails.",
@@ -19210,7 +19187,7 @@ stable.fn(
 stable.fn(
     "CRT_NhMalloc",
     "83 7C 24 04 E0 77 ?? FF 74 24 04",
-    public=False,
+    public_id=794,
     ret="void*",
     params=[
         param("uint32_t", "size"),
@@ -19223,7 +19200,7 @@ stable.fn(
 stable.fn(
     "CRT_Strstr",
     "8B 4C 24 08 57 53 56 8A 11",
-    public=False,
+    public_id=726,
     ret="char*",
     params=[
         param("char const*", "haystack"),
@@ -19236,7 +19213,7 @@ stable.fn(
 stable.fn(
     "CRT_CInit",
     "A1 ?? ?? ?? ?? 85 C0 74 ?? FF D0 68 ?? ?? ?? ?? 68 ?? ?? ?? ??",
-    public=False,
+    public_id=795,
     ret="void",
     params=[],
     doc=(
@@ -19250,7 +19227,7 @@ stable.fn(
     "exit",
     "6A 00 6A 00 FF 74 24 0C",
     hook=0x8,
-    public=False,
+    public_id=727,
     ret="void",
     params=[param("int32_t", "status")],
     doc="Runs normal CRT exit processing, then terminates through ExitProcess. It never returns.",
@@ -19261,7 +19238,7 @@ stable.fn(
     "CRT_QuickExit",
     "6A 00 6A 01 FF 74 24 0C",
     hook=0x8,
-    public=False,
+    public_id=728,
     ret="void",
     params=[param("int32_t", "status")],
     doc="Skips normal atexit processing and terminates through ExitProcess. It never returns.",
@@ -19272,7 +19249,7 @@ stable.fn(
     "CRT_DoExit",
     "57 6A 01 5F 39 3D ?? ?? ?? ?? 75 ?? FF 74 24 08",
     hook=0xA,
-    public=False,
+    public_id=796,
     ret="void",
     params=[
         param("int32_t", "status"),
@@ -19286,7 +19263,7 @@ stable.fn(
 stable.fn(
     "CRT_InitTerm",
     "56 8B 74 24 08 3B 74 24 0C",
-    public=False,
+    public_id=797,
     ret="void",
     params=[
         param("CRT_ExitCallback*", "first"),
@@ -19299,7 +19276,7 @@ stable.fn(
 stable.fn(
     "File_FlushAndCloseOnExitCRT",
     "E8 ?? ?? ?? ?? 80 3D ?? ?? ?? ?? 00 74 ?? E9 ?? ?? ?? ?? C3",
-    public=False,
+    public_id=798,
     ret="void",
     params=[],
     doc="Calls CRT_FlushAll. When g_crtExitProcessing is nonzero, tail-calls File_CloseAllOpenFilesCRT.",
@@ -19310,7 +19287,7 @@ stable.fn(
     "String_FormatCRTVString",
     "55 8B EC 83 EC 20 8B 45 08 56 FF 75 10",
     hook=0x6,
-    public=False,
+    public_id=799,
     ret="int32_t",
     params=[
         param("char*", "buffer"),
@@ -19326,7 +19303,6 @@ stable.fn(
     "83 3D ?? ?? ?? ?? 01 75 ?? E8 ?? ?? ?? ?? FF 74 24 04 E8 ?? ?? ?? ?? 68 FF 00 00 00",
     hook=0x7,
     callable=False,
-    public=False,
     ret="void",
     params=[param("int32_t", "runtime_error")],
     doc="Displays the selected runtime error, then invokes the immutable quick-exit callback with status 255. It never returns.",
@@ -19338,7 +19314,6 @@ stable.fn(
     "83 3D ?? ?? ?? ?? 01 75 ?? E8 ?? ?? ?? ?? FF 74 24 04 E8 ?? ?? ?? ?? 59",
     hook=0x7,
     callable=False,
-    public=False,
     ret="void",
     params=[param("int32_t", "runtime_error")],
     doc="Displays the selected CRT runtime error, then calls ExitProcess with status 255. It never returns.",
@@ -19348,7 +19323,7 @@ stable.fn(
 stable.fn(
     "CRT_SetDefaultPrecision",
     "68 00 00 03 00 68 00 00 01 00",
-    public=False,
+    public_id=800,
     ret="void",
     params=[],
     doc="Sets the x87 precision-control field through CRT_ControlFP(0x10000, 0x30000). No result is consumed.",
@@ -19360,7 +19335,7 @@ stable.fn(
     "String_TrimFractionalZeros",
     "8B 44 24 04 8A 15 ?? ?? ?? ?? 8A 08",
     hook=0xA,
-    public=False,
+    public_id=801,
     ret="void",
     params=[param("char*", "formatted_string")],
     doc="Removes trailing fractional zeroes in place.",
@@ -19371,7 +19346,7 @@ stable.fn(
     "Float_IsNonnegative",
     "8B 44 24 04 DD 00 DC 1D ?? ?? ?? ??",
     hook=0x6,
-    public=False,
+    public_id=802,
     ret="int32_t",
     params=[param("double const*", "value")],
     doc="Returns true for an ordered value greater than or equal to zero. Negative values and NaNs return false.",
@@ -19382,7 +19357,7 @@ stable.fn(
     "CRT_CfltCvt",
     "55 8B EC 83 7D 10 65 74 ??",
     hook=0x7,
-    public=False,
+    public_id=803,
     ret="char*",
     params=[
         param("double const*", "value"),
@@ -19403,7 +19378,6 @@ stable.fn(
     "55 8B EC 81 EC 48 02 00 00",
     hook=0x9,
     required=Required.EN,
-    public=False,
     callable=False,
     ret="int32_t",
     params=[
@@ -19420,7 +19394,7 @@ stable.fn(
     "CRT_VaArgInt",
     "8B 44 24 04 83 00 04 8B 00 8B 40 FC",
     hook=0x7,
-    public=False,
+    public_id=804,
     ret="int32_t",
     params=[param("uint8_t**", "argument_cursor")],
     doc="Reads one 32-bit promoted slot and advances the mutable byte cursor by four bytes.",
@@ -19431,7 +19405,7 @@ stable.fn(
     "CRT_VaArgInt64",
     "8B 44 24 04 83 00 08 8B 08",
     hook=0x7,
-    public=False,
+    public_id=805,
     ret="int64_t",
     params=[param("uint8_t**", "argument_cursor")],
     doc="Reads eight bytes, advances the mutable byte cursor by eight, and returns the value in EDX.EAX.",
@@ -19442,7 +19416,6 @@ stable.fn(
     "CRT_GlobalUnwind2",
     "55 8B EC 53 56 57 55 6A 00",
     required=Required.EN,
-    public=False,
     callable=False,
     ret="void",
     params=[param("CRT_SEHRegistration3*", "target_frame")],
@@ -19455,7 +19428,6 @@ stable.fn(
     "CRT_UnwindHandler",
     "8B 4C 24 04 F7 41 04 06 00 00 00 B8 01 00 00 00 74 0F 8B 44 24 08 8B 54 24 10 89 02 B8 03 00 00 00 C3",
     callable=False,
-    public=False,
     hook=hook(0x0, kind=HookKind.UNSUPPORTED),
     ret="int32_t",
     params=[
@@ -19474,7 +19446,6 @@ stable.fn(
     "53 56 57 8B 44 24 10 50",
     hook=0x7,
     required=Required.EN,
-    public=False,
     callable=False,
     ret="void",
     params=[
@@ -19491,7 +19462,6 @@ stable.fn(
     "33 C0 64 8B 0D 00 00 00 00",
     hook=0x9,
     required=Required.EN,
-    public=False,
     callable=False,
     ret="int32_t",
     params=[],
@@ -19513,7 +19483,7 @@ stable.fn(
     "File_AllocateFileHandleCRT",
     "8B 15 ?? ?? ?? ?? 53 55 56 33 ED 33 F6",
     hook=0x6,
-    public=False,
+    public_id=806,
     ret="File_Handle*",
     params=[],
     doc=(
@@ -19526,7 +19496,7 @@ stable.fn(
 stable.fn(
     "CRT_CallNewHandler",
     "A1 ?? ?? ?? ?? 85 C0 74 ?? FF 74 24 04",
-    public=False,
+    public_id=729,
     ret="int32_t",
     params=[param("uint32_t", "size")],
     doc="Calls the configured new-handler with the requested size and returns whether it succeeded. Returns 0 if no handler is installed.",
@@ -19537,7 +19507,7 @@ stable.fn(
     "Mem_InitializeHeapCRT",
     "33 C0 6A 00 39 44 24 08",
     hook=0x8,
-    public=False,
+    public_id=807,
     ret="int32_t",
     params=[param("int32_t", "mt_flag")],
     doc="Creates a private Win32 heap, using mtFlag to select whether it can grow. Initializes the custom allocator state and destroys the heap if that initialization fails.",
@@ -19548,7 +19518,6 @@ stable.fn(
     "String_StrchrCRT",
     "53 8B D8 C1 E0 08 8B 54 24 08 F7 C2 03 00 00 00 74 13 8A 0A 42 38 D9 74 D1 84 C9 74 51",
     callable=False,
-    public=False,
     hook=hook(0x0, kind=HookKind.UNSUPPORTED),
     ret="char*",
     params=[param("char const*", "string")],
@@ -19561,7 +19530,7 @@ stable.fn(
     "Mem_MoveBytesOverlapSafeCRT",
     "83 25 ?? ?? ?? ?? 00 C7 05 ?? ?? ?? ?? 09 00 00 00 83 C8 FF 5F 5E 5B C9 C3 55 8B EC 57 56 8B 75 0C 8B",
     match=0x19,
-    public=False,
+    public_id=808,
     ret="char*",
     params=[
         param("char*", "dest"),
@@ -19589,7 +19558,7 @@ stable.fn(
     "File_CloseAllOpenFilesCRT",
     "56 57 6A 03 33 FF 5E 39 35 ?? ?? ?? ??",
     hook=0x6,
-    public=False,
+    public_id=809,
     ret="int32_t",
     params=[],
     doc="Scans CRT FILE slots 3 through g_maxFileHandleCount, closes active streams, frees dynamically allocated slots >=20, clears table entries, and returns.",
@@ -19600,7 +19569,7 @@ stable.fn(
     "CRT_XcptFilter",
     "55 8B EC 53 FF 75 08 E8 ?? ?? ?? ??",
     hook=0x7,
-    public=False,
+    public_id=810,
     ret="int32_t",
     params=[
         param("uint32_t", "xcptnum"),
@@ -19614,7 +19583,7 @@ stable.fn(
     "CRT_FindExceptionAction",
     "8B 54 24 04 8B 0D ?? ?? ?? ?? 39 15 ?? ?? ?? ??",
     hook=0xA,
-    public=False,
+    public_id=811,
     ret="CRT_ExceptionAction*",
     params=[
         param(
@@ -19633,7 +19602,7 @@ stable.fn(
     "CRT_SkipProgramNameInCmdLine",
     "83 3D ?? ?? ?? ?? 00 75 ?? E8 ?? ?? ?? ?? 56 8B 35 ?? ?? ?? ??",
     hook=0x7,
-    public=False,
+    public_id=812,
     ret="char*",
     params=[],
     doc="Skips the executable name in g_commandLine, respecting quotes and multibyte lead bytes, then skips the following whitespace.",
@@ -19644,7 +19613,7 @@ stable.fn(
     "CRT_SetEnvp",
     "53 33 DB 39 1D ?? ?? ?? ?? 56 57 75 ?? E8 ?? ?? ?? ?? 8B 35 ?? ?? ?? ??",
     hook=0x9,
-    public=False,
+    public_id=813,
     ret="void",
     params=[],
     doc=(
@@ -19657,7 +19626,7 @@ stable.fn(
 stable.fn(
     "CRT_SetArgv",
     "55 8B EC 51 51 53 33 DB",
-    public=False,
+    public_id=814,
     ret="int32_t",
     params=[],
     doc="Parses the process command line, allocates argv storage, populates __argc/__argv, and returns 0 or -1 on allocation failure.",
@@ -19668,7 +19637,7 @@ stable.fn(
     "CRT_ParseCmdLine",
     "55 8B EC 8B 4D 18 8B 45 14",
     hook=0x6,
-    public=False,
+    public_id=815,
     ret="void",
     params=[
         param("char*", "command_line"),
@@ -19685,7 +19654,7 @@ stable.fn(
     "CRT_GetEnvironmentStringsA",
     "51 51 A1 ?? ?? ?? ?? 53 55 8B 2D ?? ?? ?? ?? 56",
     hook=0x7,
-    public=False,
+    public_id=816,
     ret="char*",
     params=[],
     doc="Returns a heap-owned ANSI environment block, converting from Unicode when only the wide environment API is available.",
@@ -19697,7 +19666,6 @@ stable.fn(
     "55 8B 4C 24 08 8B 29 8B 41 1C",
     cc=CallingConvention.STDCALL,
     required=Required.EN,
-    public=False,
     callable=False,
     ret="void",
     params=[param("CRT_JumpBuffer3*", "jump_buffer")],
@@ -19709,7 +19677,7 @@ stable.fn(
 stable.fn(
     "CRT_Control87",
     "55 8B EC 51 56 9B D9 7D FC",
-    public=False,
+    public_id=730,
     ret="uint32_t",
     params=[
         param("uint32_t", "new_control"),
@@ -19722,7 +19690,7 @@ stable.fn(
 stable.fn(
     "CRT_ControlFP",
     "8B 44 24 08 25 FF FF F7 FF",
-    public=False,
+    public_id=731,
     hook=0x9,
     ret="uint32_t",
     params=[
@@ -19736,7 +19704,7 @@ stable.fn(
 stable.fn(
     "CRT_CWToAbstractCW",
     "53 8B 5C 24 08 33 C0 55",
-    public=False,
+    public_id=817,
     ret="uint32_t",
     params=[param("uint32_t", "control_word")],
     doc="Maps hardware x87 control-word exception, rounding, precision, and infinity fields to CRT abstract floating-control flags.",
@@ -19746,7 +19714,7 @@ stable.fn(
 stable.fn(
     "CRT_AbstractCWToCW",
     "53 8B 5C 24 08 33 C0 56",
-    public=False,
+    public_id=818,
     ret="uint32_t",
     params=[param("uint32_t", "abstract_control_word")],
     doc="Maps CRT abstract floating-control flags to hardware x87 control-word bits.",
@@ -19758,7 +19726,6 @@ stable.fn(
     "55 8B EC 51 51 83 7D 08 00 FF 75 10 74 1B 8D 45 F8 50 E8 ?? ?? ?? ??",
     cc=CallingConvention.CDECL,
     callable=False,
-    public=False,
     hook=hook(0x0, kind=HookKind.UNSUPPORTED),
     ret="void",
     params=[
@@ -19776,7 +19743,6 @@ stable.fn(
     "8B 44 24 08 8B 4C 24 10 0B C8 8B 4C 24 0C 75 ?? 8B 44 24 04 F7 E1 C2 10 00",
     cc=CallingConvention.STDCALL,
     callable=False,
-    public=False,
     hook=hook(0x0, kind=HookKind.UNSUPPORTED),
     ret="int64_t",
     params=[param("int64_t", "lhs"), param("int64_t", "rhs")],
@@ -19789,7 +19755,6 @@ stable.fn(
     "File_WriteRepeatedCharCRT",
     "56 57 8B 7C 24 10 8B C7 4F 85 C0 7E ?? 8B 74 24 18 56 FF 74 24 18",
     callable=False,
-    public=False,
     hook=hook(0x0, kind=HookKind.UNSUPPORTED),
     ret="void",
     params=[
@@ -19807,7 +19772,6 @@ stable.fn(
     "String_WriteStringToOutputCRT",
     "53 8B 5C 24 0C 8B C3 4B 56 57 85 C0 7E ?? 8B 7C 24 1C 8B 74 24 10",
     callable=False,
-    public=False,
     hook=hook(0x0, kind=HookKind.UNSUPPORTED),
     ret="void",
     params=[
@@ -19825,7 +19789,6 @@ stable.fn(
     "CRT_VaArgShort",
     "8B 44 24 04 83 00 04 8B 00 66 8B 40 FC C3",
     callable=False,
-    public=False,
     hook=hook(0x0, kind=HookKind.UNSUPPORTED),
     ret="int16_t",
     params=[param("uint8_t**", "argument_cursor")],
@@ -19838,7 +19801,6 @@ stable.fn(
     "CRT_ExceptHandler3",
     "55 8B EC 83 EC 08 53 56 57 55 FC 8B 5D 0C 8B 45 08 F7 40 04 06 00 00 00",
     callable=False,
-    public=False,
     hook=hook(0x0, kind=HookKind.UNSUPPORTED),
     ret="int32_t",
     params=[
@@ -19856,7 +19818,6 @@ stable.fn(
     "CRT_WriteRuntimeErrorBanner",
     "A1 ?? ?? ?? ?? 83 F8 01 74 0D 85 C0 75 2A 83 3D ?? ?? ?? ?? 01 75 21 68 FC 00 00 00",
     callable=False,
-    public=False,
     hook=hook(0x0, kind=HookKind.UNSUPPORTED),
     ret="void",
     params=[],
@@ -19869,7 +19830,6 @@ stable.fn(
     "CRT_NmsgWrite",
     "55 8B EC 81 EC A4 01 00 00 8B 55 08 33 C9 B8 ?? ?? ?? ?? 3B 10 74 0B 83 C0 08 41 3D ?? ?? ?? ??",
     callable=False,
-    public=False,
     hook=hook(0x0, kind=HookKind.UNSUPPORTED),
     ret="void",
     params=[param("int32_t", "runtime_error_id")],
@@ -19881,7 +19841,7 @@ stable.fn(
 stable.fn(
     "CRT_ToLower",
     "55 8B EC 51 83 3D ?? ?? ?? ?? 00 53",
-    public=False,
+    public_id=732,
     hook=0xB,
     ret="int32_t",
     params=[param("int32_t", "ch")],
@@ -19894,7 +19854,6 @@ stable.fn(
     "CRT_LD12IsZeroUpper",
     "8B 44 24 08 56 6A 20 99 59 F7 F9 6A 1F 8B F0",
     callable=False,
-    public=False,
     hook=hook(0x0, kind=HookKind.UNSUPPORTED),
     ret="int32_t",
     params=[
@@ -19910,7 +19869,6 @@ stable.fn(
     "CRT_LD12Increment",
     "8B 44 24 08 53 56 57 6A 20",
     callable=False,
-    public=False,
     hook=hook(0x0, kind=HookKind.UNSUPPORTED),
     ret="int32_t",
     params=[
@@ -19926,7 +19884,6 @@ stable.fn(
     "CRT_LD12RoundAndClear",
     "55 8B EC 51 51 8B 45 0C",
     callable=False,
-    public=False,
     hook=hook(0x0, kind=HookKind.UNSUPPORTED),
     ret="int32_t",
     params=[
@@ -19942,7 +19899,6 @@ stable.fn(
     "CRT_LD12Copy",
     "8B 44 24 08 8B 4C 24 04 56",
     callable=False,
-    public=False,
     hook=hook(0x0, kind=HookKind.UNSUPPORTED),
     ret="void",
     params=[
@@ -19958,7 +19914,6 @@ stable.fn(
     "CRT_LD12Clear",
     "57 8B 7C 24 08 33 C0 AB",
     callable=False,
-    public=False,
     hook=hook(0x0, kind=HookKind.UNSUPPORTED),
     ret="void",
     params=[param("uint32_t*", "value")],
@@ -19971,7 +19926,6 @@ stable.fn(
     "CRT_LD12IsZero",
     "8B 44 24 04 33 C9 83 38 00",
     callable=False,
-    public=False,
     hook=hook(0x0, kind=HookKind.UNSUPPORTED),
     ret="int32_t",
     params=[param("uint32_t const*", "value")],
@@ -19984,7 +19938,6 @@ stable.fn(
     "CRT_LD12ShiftRight",
     "55 8B EC 83 EC 0C 8B 45 0C 53 56 57 6A 20",
     callable=False,
-    public=False,
     hook=hook(0x0, kind=HookKind.UNSUPPORTED),
     ret="void",
     params=[
@@ -20000,7 +19953,6 @@ stable.fn(
     "CRT_LD12ToIEEE",
     "55 8B EC 83 EC 18 8B 45 08 53 56 57 0F B7 48 0A 8B D9 81 E1 00 80 00 00",
     callable=False,
-    public=False,
     hook=hook(0x0, kind=HookKind.UNSUPPORTED),
     ret="int32_t",
     params=[
@@ -20017,7 +19969,6 @@ stable.fn(
     "CRT_LD12ToDouble",
     "68 ?? ?? ?? ?? FF 74 24 0C FF 74 24 0C E8 ?? ?? ?? ?? 83 C4 0C C3 68 ?? ?? ?? ?? FF 74 24 0C FF 74 24 0C E8 ?? ?? ?? ?? 83 C4 0C C3",
     callable=False,
-    public=False,
     hook=hook(0x0, kind=HookKind.UNSUPPORTED),
     ret="int32_t",
     params=[
@@ -20034,7 +19985,6 @@ stable.fn(
     "68 ?? ?? ?? ?? FF 74 24 0C FF 74 24 0C E8 ?? ?? ?? ?? 83 C4 0C C3 68 ?? ?? ?? ?? FF 74 24 0C FF 74 24 0C E8 ?? ?? ?? ?? 83 C4 0C C3",
     match=0x16,
     callable=False,
-    public=False,
     hook=hook(0x0, kind=HookKind.UNSUPPORTED),
     ret="int32_t",
     params=[
@@ -20050,7 +20000,6 @@ stable.fn(
     "CRT_AtoDbl",
     "55 8B EC 83 EC 0C 33 C0 50 50 50 50 FF 75 0C 8D 45 0C 50 8D 45 F4 50 E8 83 18 00 00",
     callable=False,
-    public=False,
     hook=hook(0x0, kind=HookKind.UNSUPPORTED),
     ret="int32_t",
     params=[
@@ -20066,7 +20015,6 @@ stable.fn(
     "CRT_AtoFlt",
     "55 8B EC 83 EC 0C 33 C0 50 50 50 50 FF 75 0C 8D 45 0C 50 8D 45 F4 50 E8 56 18 00 00",
     callable=False,
-    public=False,
     hook=hook(0x0, kind=HookKind.UNSUPPORTED),
     ret="int32_t",
     params=[
@@ -20094,7 +20042,6 @@ stable.fn(
     "CRT_FPMath",
     "55 8B EC 83 EC 0C 56 8D 45 08 57 50 8D 45 F4 50 E8 ?? ?? ?? ?? 59 8D 75 F4",
     callable=False,
-    public=False,
     hook=hook(0x0, kind=HookKind.UNSUPPORTED),
     ret="CRT_FloatConversionRecord*",
     params=[param("double", "value")],
@@ -20107,7 +20054,6 @@ stable.fn(
     "CRT_DoubleToLongDouble80",
     "55 8B EC 51 8B 55 0C 53",
     callable=False,
-    public=False,
     hook=hook(0x0, kind=HookKind.UNSUPPORTED),
     ret="void",
     params=[
@@ -20123,7 +20069,6 @@ stable.fn(
     "CRT_GetStringTypeA",
     "55 8B EC 6A FF 68 ?? ?? ?? ?? 68 ?? ?? ?? ?? 64 A1 00 00 00 00 50 64 89 25 00 00 00 00 83 EC 18 53 56 57",
     callable=False,
-    public=False,
     hook=hook(0x0, kind=HookKind.UNSUPPORTED),
     ret="int32_t",
     params=[
@@ -20145,7 +20090,6 @@ stable.fn(
     "53 56 8B 44 24 18 0B C0 75 ?? 8B 4C 24 14 8B 44 24 10 33 D2 F7 F1 8B D8",
     cc=CallingConvention.STDCALL,
     callable=False,
-    public=False,
     hook=hook(0x0, kind=HookKind.UNSUPPORTED),
     ret="uint64_t",
     params=[param("uint64_t", "dividend"), param("uint64_t", "divisor")],
@@ -20159,7 +20103,6 @@ stable.fn(
     "53 8B 44 24 14 0B C0 75 ?? 8B 4C 24 10 8B 44 24 0C 33 D2 F7 F1 8B 44 24 08",
     cc=CallingConvention.STDCALL,
     callable=False,
-    public=False,
     hook=hook(0x0, kind=HookKind.UNSUPPORTED),
     ret="uint64_t",
     params=[param("uint64_t", "dividend"), param("uint64_t", "divisor")],
@@ -20172,7 +20115,6 @@ stable.fn(
     "CRT_SetMbcpUpdateTables",
     "55 8B EC 81 EC 14 05 00 00 8D 45 EC 56 50 FF 35 ?? ?? ?? ?? FF 15 ?? ?? ?? ?? 83 F8 01",
     callable=False,
-    public=False,
     hook=hook(0x0, kind=HookKind.UNSUPPORTED),
     ret="void",
     params=[],
@@ -20185,7 +20127,6 @@ stable.fn(
     "CRT_LCMapStringA",
     "55 8B EC 6A FF 68 ?? ?? ?? ?? 68 ?? ?? ?? ?? 64 A1 00 00 00 00 50 64 89 25 00 00 00 00 83 EC 1C 53 56 57",
     callable=False,
-    public=False,
     hook=hook(0x0, kind=HookKind.UNSUPPORTED),
     ret="int32_t",
     params=[
@@ -20206,7 +20147,7 @@ stable.fn(
 stable.fn(
     "CRT_Memset",
     "8B 54 24 0C 8B 4C 24 04",
-    public=False,
+    public_id=733,
     hook=0x8,
     ret="void*",
     params=[
@@ -20222,7 +20163,7 @@ stable.fn(
     "Mem_MoveBytesOverlapSafeDuplicateCRT",
     "8B 44 24 08 5F C3 8B 44 24 04 C3 CC CC CC CC CC CC CC CC 55 8B EC 57 56 8B 75 0C 8B 4D 10 8B 7D",
     match=0x13,
-    public=False,
+    public_id=819,
     ret="void*",
     params=[
         param("void*", "dest"),
@@ -20236,7 +20177,7 @@ stable.fn(
 stable.fn(
     "CRT_Strlen",
     "8B 4C 24 04 F7 C1 03 00 00 00",
-    public=False,
+    public_id=734,
     hook=0xA,
     ret="uint32_t",
     params=[param("char const*", "str")],
@@ -20249,7 +20190,6 @@ stable.fn(
     "6A 02 E8 ?? ?? ?? ?? 59 C3 55 8B EC",
     hook=0x7,
     callable=False,
-    public=False,
     ret="void",
     params=[],
     doc="Calls CRT_AmsgExit with runtime error 2 when floating-point support is unavailable. It never returns.",
@@ -20259,7 +20199,7 @@ stable.fn(
 stable.fn(
     "CRT_IsATTY",
     "8B 44 24 04 3B 05 ?? ?? ?? ?? 72 ?? 33 C0",
-    public=False,
+    public_id=735,
     hook=0xA,
     ret="int32_t",
     params=[param("int32_t", "fd")],
@@ -20271,7 +20211,7 @@ stable.fn(
     "String_ConvertCRTWideCharToMultiByte",
     "55 8B EC 8B 45 08 85 C0",
     hook=0x6,
-    public=False,
+    public_id=820,
     ret="int32_t",
     params=[
         param("char*", "buffer"),
@@ -20285,7 +20225,7 @@ stable.fn(
     "File_AllocateFileDescriptorCRT",
     "53 56 57 83 CB FF 33 FF",
     hook=0x6,
-    public=False,
+    public_id=821,
     ret="int32_t",
     params=[],
     doc=(
@@ -20298,7 +20238,7 @@ stable.fn(
 stable.fn(
     "File_SetOSHandleCRT",
     "8B 44 24 04 56 3B 05 ?? ?? ?? ?? 57",
-    public=False,
+    public_id=822,
     ret="int32_t",
     params=[
         param("int32_t", "file_no"),
@@ -20314,7 +20254,7 @@ stable.fn(
 stable.fn(
     "File_ClearFileDescriptorCRT",
     "8B 4C 24 04 56 3B 0D ?? ?? ?? ?? 57",
-    public=False,
+    public_id=823,
     ret="int32_t",
     params=[param("int32_t", "file_no")],
     doc=(
@@ -20337,7 +20277,7 @@ stable.fn(
 stable.fn(
     "CRT_DosMapErr",
     "8B 4C 24 04 33 D2 89 0D ?? ?? ?? ??",
-    public=False,
+    public_id=736,
     hook=0x6,
     ret="void",
     params=[param("uint32_t", "os_error_code")],
@@ -20348,7 +20288,7 @@ stable.fn(
 stable.fn(
     "CRT_IsMbLeadByte",
     "6A 04 6A 00 FF 74 24 0C",
-    public=False,
+    public_id=737,
     hook=0x8,
     ret="int32_t",
     params=[param("uint32_t", "ch")],
@@ -20359,7 +20299,7 @@ stable.fn(
 stable.fn(
     "CRT_SetMbcp",
     "55 8B EC 83 EC 18 53 56 57",
-    public=False,
+    public_id=738,
     hook=0x6,
     ret="int32_t",
     params=[param("int32_t", "requested_code_page")],
@@ -20374,7 +20314,7 @@ stable.fn(
     "CRT_ResolveRequestedCodePage",
     "8B 44 24 04 83 25 ?? ?? ?? ?? 00 83 F8 FE",
     hook=0xB,
-    public=False,
+    public_id=824,
     ret="uint32_t",
     params=[param("int32_t", "requested_code_page")],
     doc="Maps sentinel -2/-3/-4 to OEMCP/ACP/current codepage and marks sentinel-derived mode. Otherwise returns requested codepage.",
@@ -20385,7 +20325,7 @@ stable.fn(
     "CRT_MapCodePageToLocaleId",
     "8B 44 24 04 2D A4 03 00 00",
     hook=0x9,
-    public=False,
+    public_id=825,
     ret="uint32_t",
     params=[param("uint32_t", "code_page")],
     doc="Maps code pages 932, 936, 949, and 950 to locale IDs 0x411, 0x804, 0x412, and 0x404, respectively. Returns 0 for other code pages.",
@@ -20396,7 +20336,7 @@ stable.fn(
     "CRT_ResetMbcp",
     "57 6A 40 59 33 C0 BF ?? ?? ?? ?? F3 AB",
     hook=0x6,
-    public=False,
+    public_id=826,
     ret="void",
     params=[],
     doc="Clears multibyte classification/case tables and codepage state. The terminal zero-fill result is unused.",
@@ -20408,7 +20348,7 @@ stable.fn(
     "CRT_InitMbcTable",
     "83 3D ?? ?? ?? ?? 00 75 ?? 6A FD E8 ?? ?? ?? ?? 59",
     hook=0x7,
-    public=False,
+    public_id=827,
     ret="void",
     params=[],
     doc="Initializes the multibyte tables once by calling CRT_SetMbcp(-3) for the ANSI code page.",
@@ -20419,7 +20359,7 @@ stable.fn(
     "CRT_ShowMessageBoxA",
     "53 33 DB 39 1D ?? ?? ?? ?? 56 57 75 ?? 68 ?? ?? ?? ??",
     hook=0x9,
-    public=False,
+    public_id=828,
     ret="int32_t",
     params=[
         param("LPCSTR", "lp_text"),
@@ -20436,7 +20376,7 @@ stable.fn(
 stable.fn(
     "CRT_Strncpy",
     "8B 4C 24 0C 57 85 C9 74 ??",
-    public=False,
+    public_id=739,
     ret="char*",
     params=[
         param("char*", "dest"),
@@ -20464,7 +20404,6 @@ stable.fn(
     "CRT_AddWithOverflowCheck",
     "8B 54 24 04 56 8B 74 24 0C 33 C0",
     callable=False,
-    public=False,
     ret="int32_t",
     params=[
         param("uint32_t", "left"),
@@ -20480,7 +20419,6 @@ stable.fn(
     "CRT_Add12",
     "56 8B 74 24 08 57 8B 7C 24 10",
     callable=False,
-    public=False,
     ret="void",
     params=[
         param("uint32_t*", "accumulator"),
@@ -20495,7 +20433,6 @@ stable.fn(
     "CRT_ShiftLeft12Byte",
     "8B 44 24 04 56 57 8B 30",
     callable=False,
-    public=False,
     ret="void",
     params=[param("uint32_t*", "value")],
     doc="Shifts a 12-byte value left one bit in place across all three dwords.",
@@ -20507,7 +20444,6 @@ stable.fn(
     "CRT_ShiftRight12Byte",
     "8B 44 24 04 56 57 8B 50 08",
     callable=False,
-    public=False,
     ret="void",
     params=[param("uint32_t*", "value")],
     doc="Shifts a 12-byte value right one bit in place across all three dwords.",
@@ -20519,7 +20455,6 @@ stable.fn(
     "CRT_MtoLD12",
     "55 8B EC 83 EC 10 8B 45 0C 53 8B 5D 10 33 D2 3B C2 56 C7 45 FC 4E 40 00 00",
     callable=False,
-    public=False,
     hook=hook(0x0, kind=HookKind.UNSUPPORTED),
     ret="void",
     params=[
@@ -20536,7 +20471,6 @@ stable.fn(
     "CRT_StrgToLD12",
     "55 8B EC 83 EC 5C 53 56 57 8B 7D 10 8D 45 A4 6A 01 89 45 F4 33 C0 5A 89 45 D8",
     callable=False,
-    public=False,
     hook=hook(0x0, kind=HookKind.UNSUPPORTED),
     ret="int32_t",
     params=[
@@ -20558,7 +20492,6 @@ stable.fn(
     "55 8B EC 83 EC 24 53 8B 5D 0C",
     hook=0x6,
     callable=False,
-    public=False,
     ret="void",
     params=[
         param("CRT_LD12Fields*", "left_and_result"),
@@ -20574,7 +20507,6 @@ stable.fn(
     "55 8B EC 83 EC 0C 53 BB ?? ?? ?? ??",
     hook=0x6,
     callable=False,
-    public=False,
     ret="void",
     params=[
         param("CRT_LD12Fields*", "value"),
@@ -20589,7 +20521,7 @@ stable.fn(
 stable.fn(
     "CRT_Strcmpi",
     "55 8B EC 57 56 53 8B 75 0C",
-    public=False,
+    public_id=740,
     ret="int32_t",
     params=[
         param("char const*", "s1"),
@@ -20605,7 +20537,7 @@ stable.fn(
     "FF 25 ?? ?? ?? ?? CC CC CC CC CC CC CC CC CC CC 55",
     cc=CallingConvention.STDCALL,
     hook=0x6,
-    public=False,
+    public_id=829,
     ret="void",
     params=[
         param("void*", "target_frame"),
@@ -26318,7 +26250,6 @@ _unstable_rows.fn(
     required=Required.EN,
     hook=hook(0x0, kind=HookKind.UNSUPPORTED),
     callable=False,
-    public=False,
     ret="uint8_t",
     params=[],
     doc="Private unsupported package-resource readiness stub that always returns 1 in AL. Kept only to preserve internal resolver references.",
@@ -26329,7 +26260,6 @@ _unstable_rows.fn(
     "C3 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 8B 44 24 04 A3 ?? ?? ?? ??",
     hook=hook(0x0, kind=HookKind.UNSUPPORTED),
     callable=False,
-    public=False,
     ret="void",
     params=[],
     doc="Private unsupported shared no-op callback. A single RET with no standalone return value, retained only for internal resolver references.",
@@ -26342,7 +26272,6 @@ _unstable_rows.fn(
     cc=CallingConvention.STDCALL,
     hook=hook(0x0, kind=HookKind.UNSUPPORTED),
     callable=False,
-    public=False,
     ret="int32_t",
     params=[param("uint32_t const volatile*", "address")],
     doc="Returns 1 after reading four bytes from address, or 0 on an access violation.",
@@ -27721,7 +27650,6 @@ stable.fn(
     ret="bool",
     params=[],
     callable=False,
-    public=False,
     abi_status=AbiStatus.PLACEHOLDER,
     unstable=True,
     doc=(
@@ -27738,7 +27666,6 @@ stable.fn(
     ret="bool",
     params=[],
     callable=False,
-    public=False,
     abi_status=AbiStatus.PLACEHOLDER,
     unstable=True,
     doc=(
@@ -27926,7 +27853,6 @@ stable.fn(
     ret="int64_t",
     params=[],
     callable=False,
-    public=False,
     abi_status=AbiStatus.PLACEHOLDER,
     unstable=True,
     doc=(
@@ -27943,7 +27869,6 @@ stable.fn(
     ret="void",
     params=[],
     callable=False,
-    public=False,
     abi_status=AbiStatus.PLACEHOLDER,
     unstable=True,
     doc=(
@@ -28029,7 +27954,6 @@ stable.fn(
     ret="void",
     params=[],
     callable=False,
-    public=False,
     abi_status=AbiStatus.PLACEHOLDER,
     unstable=True,
     doc=(
@@ -28046,7 +27970,6 @@ stable.fn(
     ret="int32_t",
     params=[],
     callable=False,
-    public=False,
     abi_status=AbiStatus.PLACEHOLDER,
     unstable=True,
     doc=(
@@ -28064,7 +27987,6 @@ stable.fn(
     ret="void",
     params=[],
     callable=False,
-    public=False,
     abi_status=AbiStatus.PLACEHOLDER,
     unstable=True,
     doc=(
@@ -28081,7 +28003,6 @@ stable.fn(
     ret="void",
     params=[],
     callable=False,
-    public=False,
     abi_status=AbiStatus.PLACEHOLDER,
     unstable=True,
     doc=(
@@ -28099,7 +28020,6 @@ stable.fn(
     ret="int32_t",
     params=[],
     callable=False,
-    public=False,
     abi_status=AbiStatus.PLACEHOLDER,
     unstable=True,
     doc=(
@@ -28116,7 +28036,6 @@ stable.fn(
     ret="int32_t",
     params=[],
     callable=False,
-    public=False,
     abi_status=AbiStatus.PLACEHOLDER,
     unstable=True,
     doc=(
@@ -28299,7 +28218,6 @@ stable.fn(
     ret="int32_t",
     params=[],
     callable=False,
-    public=False,
     abi_status=AbiStatus.PLACEHOLDER,
     unstable=True,
     doc=(
@@ -28316,7 +28234,6 @@ stable.fn(
     ret="int32_t",
     params=[],
     callable=False,
-    public=False,
     abi_status=AbiStatus.PLACEHOLDER,
     unstable=True,
     doc=(
@@ -28351,7 +28268,6 @@ stable.fn(
         param("int32_t", "shflag"),
     ],
     callable=False,
-    public=False,
     abi_status=AbiStatus.PLACEHOLDER,
     unstable=True,
     doc=(
@@ -28388,7 +28304,6 @@ stable.fn(
     ret="int32_t",
     params=[],
     callable=False,
-    public=False,
     abi_status=AbiStatus.PLACEHOLDER,
     unstable=True,
     doc=(
@@ -28405,7 +28320,6 @@ stable.fn(
     ret="int32_t",
     params=[],
     callable=False,
-    public=False,
     abi_status=AbiStatus.PLACEHOLDER,
     unstable=True,
     doc=(
@@ -28423,7 +28337,6 @@ stable.fn(
     ret="int32_t",
     params=[],
     callable=False,
-    public=False,
     abi_status=AbiStatus.PLACEHOLDER,
     unstable=True,
     doc=(
@@ -28440,7 +28353,6 @@ stable.fn(
     ret="int32_t",
     params=[],
     callable=False,
-    public=False,
     abi_status=AbiStatus.PLACEHOLDER,
     unstable=True,
     doc=(
