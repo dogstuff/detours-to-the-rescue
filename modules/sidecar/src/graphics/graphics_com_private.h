@@ -105,6 +105,10 @@ DTTR_Graphics_COM_DirectDraw7 *dttr_graphics_com_create_directdraw7();
 DTTR_Graphics_COM_Direct3D7 *dttr_graphics_com_create_direct3d7();
 DTTR_Graphics_COM_Direct3DDevice7 *dttr_graphics_com_create_direct3ddevice7();
 
+// Private stage-0 state recorded alongside the game's texture-stage commands.
+#define DTTR_D3DTSS_PS1_BRIGHTNESS MAKEFOURCC('P', 'S', '1', 'B')
+void dttr_graphics_com_set_ps1_brightness(bool enabled);
+
 typedef struct DTTR_Graphics_COM_Direct3DDevice7_VT {
 	HRESULT(__stdcall *QueryInterface)(
 		DTTR_Graphics_COM_Direct3DDevice7 *self,

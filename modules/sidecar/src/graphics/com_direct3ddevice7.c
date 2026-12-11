@@ -229,7 +229,7 @@ static void d3d_device7_copy_or_expand_primitive(
 
 /// Draws PS1-colored sprites with MODULATE2X so 0x80 is full brightness.
 static DWORD d3d_device7_effective_color_op(const DTTR_BackendState *state, bool textured) {
-	if (textured && state->ps1_brightness_depth > 0
+	if (textured && state->ps1_brightness
 		&& state->stage_color_op == DTTR_D3DTOP_MODULATE) {
 		return DTTR_D3DTOP_MODULATE2X;
 	}
@@ -1031,6 +1031,9 @@ static HRESULT __stdcall d3ddevice7_gettexturestagestate(
 	}
 
 	switch (type) {
+	case DTTR_D3DTSS_PS1_BRIGHTNESS:
+		*out = dttr_backend.ps1_brightness;
+		break;
 	case D3DTSS_COLOROP:
 		*out = dttr_backend.stage_color_op;
 		break;
@@ -1070,6 +1073,11 @@ static HRESULT __stdcall d3ddevice7_settexturestagestate(
 	DWORD value
 ) {
 	switch (type) {
+	case DTTR_D3DTSS_PS1_BRIGHTNESS:
+		if (stage == 0) {
+			dttr_backend.ps1_brightness = value != 0;
+		}
+		break;
 	case D3DTSS_COLOROP:
 		dttr_backend.stage_color_op = (DWORD)value;
 		break;
