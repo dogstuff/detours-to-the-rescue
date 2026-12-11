@@ -63,6 +63,8 @@ typedef enum {
 #define DTTR_D3DTOP_SELECTARG1 2
 #define DTTR_D3DTOP_SELECTARG2 3
 #define DTTR_D3DTOP_MODULATE 4
+#define DTTR_D3DTOP_MODULATE2X 5
+#define DTTR_D3DTOP_MODULATE4X 6
 
 #define DTTR_D3DTA_DIFFUSE 0
 #define DTTR_D3DTA_CURRENT 1
@@ -229,6 +231,8 @@ struct DTTR_BackendState {
 	DWORD stage_alpha_op;
 	DWORD stage_alpha_arg1;
 	DWORD stage_alpha_arg2;
+	/// Nonzero while drawing sprites with PS1 vertex colors (0x80 is full brightness).
+	uint32_t ps1_brightness_depth;
 	int viewport_x;
 	int viewport_y;
 	int viewport_w;

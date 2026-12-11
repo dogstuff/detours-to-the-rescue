@@ -41,6 +41,7 @@ static const DTTR_PCDOGS_T_Patch_Spec graphics_byte_patches[] = {
 
 static DTTR_Core_PatchGroup *graphics_import_thunk_patch_group;
 static DTTR_Core_PatchGroup *graphics_byte_patch_group;
+static DTTR_Core_PatchGroup *graphics_ps1_brightness_patch_group;
 static DTTR_Core_PatchGroup *skinned_projection_group;
 
 // Lazily creates the DirectDraw 7 facade that satisfies the game's renderer bootstrap.
@@ -169,11 +170,17 @@ bool dttr_graphics_hooks_init(const DTTR_Mods_Context *ctx) {
 		}
 	}
 
+	if (dttr_config.sprite_ps1_brightness
+		&& !dttr_ps1_brightness_install(ctx, &graphics_ps1_brightness_patch_group)) {
+		DTTR_LOG_WARN("PS1 sprite brightness fix unavailable; using PC brightness");
+	}
+
 	return true;
 }
 
 // Releases DirectDraw facade state after graphics patches are removed.
 void dttr_graphics_hooks_cleanup(const DTTR_Mods_Context *ctx) {
+	DTTR_Core_PatchGroupRelease(&graphics_ps1_brightness_patch_group);
 	DTTR_Core_PatchGroupRelease(&graphics_byte_patch_group);
 	DTTR_Core_PatchGroupRelease(&skinned_projection_group);
 	DTTR_Core_PatchGroupRelease(&graphics_import_thunk_patch_group);

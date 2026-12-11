@@ -42,6 +42,7 @@ Set string fields to `null` to clear them. DttR treats unknown or mistyped scala
     "generate_texture_mipmaps": true,
     "vertex_precision": "native",
     "sprite_smooth": true,
+    "sprite_ps1_brightness": true,
     "fullscreen": false
   },
   "audio": {
@@ -101,6 +102,10 @@ Mod settings are stored by stable SDK `mod_id`. Each entry has a `schema_version
   }
 }
 ```
+
+## PS1 Sprite Brightness
+
+`graphics.sprite_ps1_brightness` fixes sprite brightness to match the PS1 version and is enabled by default. Disable it to have the original (broken) PC brightness.
 
 ## Gamepad Analog Remap
 

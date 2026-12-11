@@ -22,6 +22,7 @@ static const DTTR_Config default_config = {
 	.update_rate_limiter_cap = DTTR_CONFIG_DEFAULT_UPDATE_RATE_LIMITER_CAP,
 	.vertex_precision = DTTR_VERTEX_PRECISION_NATIVE,
 	.sprite_smooth = true,
+	.sprite_ps1_brightness = true,
 	.present_filter = SDL_GPU_FILTER_LINEAR,
 	.window_width = WINDOW_WIDTH,
 	.window_height = WINDOW_HEIGHT,

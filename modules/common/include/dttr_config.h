@@ -135,6 +135,7 @@ typedef struct {
 	int update_rate_limiter_cap;
 	DTTR_VertexPrecision vertex_precision;
 	bool sprite_smooth;
+	bool sprite_ps1_brightness;
 	SDL_GPUFilter present_filter;
 	int window_width;
 	int window_height;
