@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+if [[ ${PCDOGS_FIXTURES_REQUIRED:-ON} == 0 ]]; then
+  echo "Skipping optional PCDOGS fixture download."
+  exit 0
+fi
+
 fixtures_archive=${PCDOGS_FIXTURES_ARCHIVE:-gamefiles.tar.gz}
 fixtures_dir=${PCDOGS_FIXTURES_DIR:-gamefiles}
 secure_dir=.secure_files
