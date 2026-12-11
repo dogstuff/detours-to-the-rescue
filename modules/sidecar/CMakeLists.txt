@@ -146,6 +146,7 @@ add_library(dttr_sidecar SHARED
     src/graphics/resize.c
     src/graphics/util.c
     src/graphics/hooks.c
+    src/graphics/ps1_brightness.c
     src/graphics/skinned_projection.c
     src/graphics/skinned_projection.S
     src/graphics/backend_sdl3gpu.c

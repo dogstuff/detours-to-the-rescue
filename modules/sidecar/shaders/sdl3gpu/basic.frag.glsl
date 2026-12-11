@@ -24,6 +24,8 @@ const float D3DTOP_DISABLE = 1.0;
 const float D3DTOP_SELECTARG1 = 2.0;
 const float D3DTOP_SELECTARG2 = 3.0;
 const float D3DTOP_MODULATE = 4.0;
+const float D3DTOP_MODULATE2X = 5.0;
+const float D3DTOP_MODULATE4X = 6.0;
 
 const float D3DTA_DIFFUSE = 0.0;
 const float D3DTA_CURRENT = 1.0;
@@ -54,6 +56,15 @@ vec4 combine_stage(float op, float arg1, float arg2, vec4 diffuse_color, vec4 te
 
     if (abs(op - D3DTOP_SELECTARG2) < 0.5) {
         return b;
+    }
+
+    // D3D clamps the scaled product to [0, 1] before blending.
+    if (abs(op - D3DTOP_MODULATE2X) < 0.5) {
+        return clamp(a * b * 2.0, 0.0, 1.0);
+    }
+
+    if (abs(op - D3DTOP_MODULATE4X) < 0.5) {
+        return clamp(a * b * 4.0, 0.0, 1.0);
     }
 
     // D3DTOP_MODULATE and unknown operations keep the legacy sidecar behavior.

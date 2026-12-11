@@ -47,6 +47,7 @@ static const DTTR_ConfigFieldSpec config_schema[] = {
 	FIELD("graphics", "generate_texture_mipmaps", generate_texture_mipmaps, CONFIG_BOOL),
 	FIELD("graphics", "vertex_precision", vertex_precision, CONFIG_VERTEX_PRECISION),
 	FIELD("graphics", "sprite_smooth", sprite_smooth, CONFIG_BOOL),
+	FIELD("graphics", "sprite_ps1_brightness", sprite_ps1_brightness, CONFIG_BOOL),
 	FIELD("graphics", "fullscreen", fullscreen, CONFIG_BOOL),
 
 	FIELD("audio", "mss_sample_gain", mss_sample_gain, CONFIG_FLOAT),

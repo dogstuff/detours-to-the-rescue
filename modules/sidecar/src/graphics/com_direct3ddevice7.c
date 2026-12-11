@@ -226,6 +226,16 @@ static void d3d_device7_copy_or_expand_primitive(
 	}
 }
 
+/// Draws PS1-colored sprites with MODULATE2X so 0x80 is full brightness.
+static DWORD d3d_device7_effective_color_op(const DTTR_BackendState *state, bool textured) {
+	if (textured && state->ps1_brightness_depth > 0
+		&& state->stage_color_op == DTTR_D3DTOP_MODULATE) {
+		return DTTR_D3DTOP_MODULATE2X;
+	}
+
+	return state->stage_color_op;
+}
+
 /// Appends a draw record to the current frame batch.
 static void d3d_device7_record_draw(
 	DTTR_PrimitiveType type,
@@ -299,7 +309,8 @@ static void d3d_device7_record_draw(
 	draw_rec.draw.uniforms.is_2d = transformed ? (dttr_config.sprite_smooth ? 2.0f : 1.0f)
 											   : 0.0f;
 	draw_rec.draw.uniforms.has_texture = textured ? 1.0f : 0.0f;
-	draw_rec.draw.uniforms.color_op = (float)state->stage_color_op;
+	draw_rec.draw.uniforms.color_op = (float)
+		d3d_device7_effective_color_op(state, textured);
 	draw_rec.draw.uniforms.color_arg1 = (float)state->stage_color_arg1;
 	draw_rec.draw.uniforms.color_arg2 = (float)state->stage_color_arg2;
 	draw_rec.draw.uniforms.alpha_op = (float)state->stage_alpha_op;

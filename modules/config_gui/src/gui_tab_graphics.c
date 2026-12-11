@@ -43,6 +43,10 @@ static const char *TOOLTIP_VERTEX_PRECISION = "Vertex coordinate precision durin
 											  "rendering. Default: native.";
 static const char *TOOLTIP_SPRITE_SMOOTH = "Smooth 2D Sprites; disable for "
 										   "nearest-neighbor. Default: true.";
+static const char
+	*TOOLTIP_SPRITE_PS1_BRIGHTNESS = "Fixes sprite brightness to match the PS1 "
+									 "version. Disable to have the original "
+									 "(broken) PC brightness. Default: true.";
 static const char *TOOLTIP_MSAA_SAMPLES = "Multisample anti-aliasing samples. Set to 1 "
 										  "to disable. Default: 2.";
 static const char *TOOLTIP_GENERATE_TEXTURE_MIPMAPS
@@ -136,6 +140,14 @@ void draw_graphics_tab(const DTTR_ImGuiDialogContext *ctx, config_ui_state *stat
 		&state->config.sprite_smooth,
 		TOOLTIP_SPRITE_SMOOTH,
 		FIELD_LABEL_STATE(state, sprite_smooth)
+	);
+	labeled_checkbox(
+		ctx,
+		"PS1 Sprite Brightness",
+		"##sprite_ps1_brightness",
+		&state->config.sprite_ps1_brightness,
+		TOOLTIP_SPRITE_PS1_BRIGHTNESS,
+		FIELD_LABEL_STATE(state, sprite_ps1_brightness)
 	);
 	labeled_input_int(
 		ctx,
