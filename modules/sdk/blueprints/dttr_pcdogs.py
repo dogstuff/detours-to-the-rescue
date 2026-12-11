@@ -10995,36 +10995,40 @@ stable.fn(
     stable=True,
 )
 
+textured_quad_params = [
+    param(
+        "uint32_t", "packed_xy", doc="Packed signed 16-bit screen-space x/y origin."
+    ),
+    param(
+        "Material_TableEntry*",
+        "material",
+        doc="Material record with flags at +0 and a texture descriptor or handle record at +4.",
+    ),
+    param(
+        "uint32_t",
+        "render_flags",
+        doc="Render flags. Bits 24-26 request blend mode, falling back to material flags bit 0x80 when absent.",
+    ),
+    param(
+        "uint32_t",
+        "top_color",
+        doc="Packed color used for the top two quad vertices. Alpha is supplied by D3D_SetBlendMode.",
+    ),
+    param(
+        "uint32_t",
+        "bottom_color",
+        doc="Packed color used for the bottom two quad vertices. Alpha is supplied by D3D_SetBlendMode.",
+    ),
+]
+
 stable.fn(
     "Graphics_RenderTexturedQuad",
-    "?? ?? ?? C0 88 44 24 10",
-    match=-0x4E,
+    "81 EC A8 00 00 00 8B 84 24 AC 00 00 00 55 56 57",
+    required=Required.EN,
     hook=0x6,
     ret="void",
     params=[
-        param(
-            "uint32_t", "packed_xy", doc="Packed signed 16-bit screen-space x/y origin."
-        ),
-        param(
-            "Material_TableEntry*",
-            "material",
-            doc="Material record with flags at +0 and a texture descriptor or handle record at +4.",
-        ),
-        param(
-            "uint32_t",
-            "render_flags",
-            doc="Render flags. Bits 24-26 request blend mode, falling back to material flags bit 0x80 when absent.",
-        ),
-        param(
-            "uint32_t",
-            "top_color",
-            doc="Packed color used for the top two quad vertices. Alpha is supplied by D3D_SetBlendMode.",
-        ),
-        param(
-            "uint32_t",
-            "bottom_color",
-            doc="Packed color used for the bottom two quad vertices. Alpha is supplied by D3D_SetBlendMode.",
-        ),
+        *textured_quad_params,
         param(
             "int32_t",
             "quad_size",
@@ -13393,22 +13397,28 @@ stable.fn(
     doc="Shuts down core game resource subsystems by releasing the DirectDraw device and tail-calling the memory extent leak/free sweep.",
 )
 
+ui_text_params = [
+    param("uint32_t", "packed_xy"),
+    param("char const*", "text"),
+    param("uint32_t", "text_flags"),
+    param(
+        "void*",
+        "font_context",
+        doc="Material_RefEntry for the font, or NULL for the default.",
+    ),
+]
+fixed_advance_text_params = [*ui_text_params, param("uint32_t", "glyph_advance")]
+
 stable.fn(
     "UI_RenderText",
     "51 6A 00 C7 05 ??",
     hook=0xD,
     ret="void",
-    params=[
-        param("uint32_t", "packed_xy"),
-        param("char const*", "text"),
-        param("uint32_t", "text_flags"),
-        param(
-            "void*",
-            "font_context",
-            doc="Material_RefEntry for the font, or NULL for the default.",
-        ),
-    ],
-    doc="Renders a NUL-terminated string at packed_xy using the selected color and font context.",
+    params=ui_text_params,
+    doc=(
+        "Draws a NUL-terminated proportional string at packed_xy with gradient quads for the default font and textured sprites for "
+        "an explicit font context. EU/SC remap extended character bytes before drawing each glyph."
+    ),
 )
 
 stable.fn(
@@ -13418,17 +13428,7 @@ stable.fn(
     required=Required.EN,
     hook=0xC,
     ret="void",
-    params=[
-        param("uint32_t", "packed_xy"),
-        param("char const*", "text"),
-        param("uint32_t", "text_flags"),
-        param(
-            "void*",
-            "font_context",
-            doc="Material_RefEntry for the font, or NULL for the default.",
-        ),
-        param("uint32_t", "glyph_advance"),
-    ],
+    params=fixed_advance_text_params,
     doc="Renders NUL-terminated text at packed_xy with glyph_advance + 1 spacing. text_flags selects alignment, render mode, and optional RGB tint; a null font context selects the shared default.",
 )
 
@@ -21122,7 +21122,21 @@ stable.data(
 )
 stable.data(
     "UI_UpdateAndRenderSprites_SpriteAnchorDispatchTable",
-    xref("UI_UpdateAndRenderSprites", 0x4EB, 0x3),
+    xref("UI_UpdateAndRenderSprites", 0x4EB, 0x3, required=Required.EN, access="Read"),
+    xref(
+        "UI_UpdateAndRenderSpritesInternational",
+        0x563,
+        0x3,
+        required=Required.EU,
+        access="Read",
+    ),
+    xref(
+        "UI_UpdateAndRenderSpritesInternational",
+        0x555,
+        0x3,
+        required=Required.SC,
+        access="Read",
+    ),
     type="uint32_t[8]",
     doc="Eight-entry uint32_t jump table used by UI_UpdateAndRenderSprites for sprite anchor codes 1..8.",
     write_policy=WritePolicy.READ_ONLY,
@@ -21187,8 +21201,16 @@ stable.data(
 
 stable.data(
     "Math_One",
-    xref("Graphics_RenderTexturedQuad", 0xC2, 0x2),
+    xref("Graphics_RenderTexturedQuad", 0xC2, 0x2, required=Required.EN, access="Read"),
+    xref(
+        "Graphics_RenderTexturedQuadExplicitSize",
+        0xCA,
+        0x2,
+        required=Required.EU_SC,
+        access="Read",
+    ),
     type="float",
+    write_policy=WritePolicy.READ_ONLY,
 )
 
 stable.data(
@@ -28390,6 +28412,48 @@ stable.fn(
     abi_status=AbiStatus.VERIFIED,
     unstable=True,
     doc="Sets CRT descriptor text (0x4000) or binary (0x8000) mode and returns the previous mode, or -1 for invalid descriptor/mode.",
+)
+
+# Append regional entry points to preserve the SDK's existing numeric symbol IDs.
+stable.fn(
+    "Graphics_RenderTexturedQuadExplicitSize",
+    "81 EC A8 00 00 00 56 8B B4 24 B4 00 00 00",
+    required=Required.EU_SC,
+    public_id=830,
+    hook=0x6,
+    ret="void",
+    params=[
+        *textured_quad_params,
+        param("int32_t", "width"),
+        param("int32_t", "height"),
+    ],
+    doc="Draws a gradient textured quad with independent pixel width and height in EU/SC.",
+)
+
+stable.fn(
+    "UI_RenderFixedAdvanceTextInternational",
+    "83 EC 0C C7 05 ?? ?? ?? ?? 00 00 00 00 6A 00 E8",
+    required=Required.EU_SC,
+    public_id=831,
+    hook=0xD,
+    ret="void",
+    params=fixed_advance_text_params,
+    doc=(
+        "Renders fixed-advance text in EU/SC, remapping extended character bytes and using "
+        "half the requested glyph width for a colon. The default font draws gradient quads. "
+        "An explicit font context draws textured sprites."
+    ),
+)
+
+stable.fn(
+    "UI_UpdateAndRenderSpritesInternational",
+    "55 8B EC 83 EC ?? E8 ?? ?? ?? ?? 83 F8 02 75 ?? 80 3D ?? ?? ?? ?? 03",
+    required=Required.EU_SC,
+    public_id=832,
+    hook=0x6,
+    ret="void",
+    params=[],
+    doc="Updates and draws EU/SC package sprites, including localized text drawn directly as glyph sprites.",
 )
 
 # Named EN globals with native instruction operands verified against Binary Ninja.
