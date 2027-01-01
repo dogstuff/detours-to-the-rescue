@@ -8,5 +8,4 @@
 .dttr-download
 build
 CMakeUserPresets.json
-result
 build-container

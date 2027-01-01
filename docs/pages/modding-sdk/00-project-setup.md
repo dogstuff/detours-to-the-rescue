@@ -38,35 +38,25 @@ DTTR_MODS_CLEANUP {
 
 ## Build the Mod DLL
 
-Choose the tab for the system you are building on. Each tab includes the full setup, SDK fetch, and build flow for that system.
+Run the commands from the extracted template directory.
 
-=== "Nix"
+=== "mise"
 
-    **Set up the build environment**
+    Install [mise](https://mise.jdx.dev/) and use the package manager for your system.
 
-    On Linux, macOS, or WSL with Nix, enter the template development shell:
-
-    ```sh
-    nix develop
-    ```
-
-    **Fetch the DttR SDK**
-
-    The template downloads a build of the release SDK that matches `dttr-version.txt`:
+    - **Linux** — APT or DNF
+    - **macOS** — Homebrew and the Xcode Command Line Tools
+    - **Windows x64** — PowerShell with [MSYS2](https://www.msys2.org/). Set `MSYS2_ROOT` if you installed it outside `C:\msys64`.
 
     ```sh
-    ./scripts/fetch-dttr.sh
+    mise trust
+    mise run deps
+    mise run setup
+    mise run build
     ```
 
-    **Compile the mod DLL**
-
-    ```sh
-    cmake -S . -B build -G "Ninja Multi-Config" \
-      -DCMAKE_TOOLCHAIN_FILE=toolchain.cmake \
-      -DDTTRSDK_DIR=.dttr/sdk
-
-    cmake --build build --config debug
-    ```
+    `mise run setup` downloads the SDK for the release in `dttr-version.txt`.
+    After editing your mod, run `mise run build` again or use `mise run build release` for release builds.
 
 === "APT"
 

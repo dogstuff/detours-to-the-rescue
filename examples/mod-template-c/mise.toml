@@ -1,0 +1,47 @@
+[bootstrap.packages]
+"brew:cmake" = { os = "macos" }
+"brew:mingw-w64" = { os = "macos" }
+"brew:ninja" = { os = "macos" }
+
+"apt:cmake" = "latest"
+"apt:curl" = "latest"
+"apt:gcc-mingw-w64-i686" = "latest"
+"apt:git" = "latest"
+"apt:ninja-build" = "latest"
+"apt:unzip" = "latest"
+
+"dnf:cmake" = "latest"
+"dnf:curl" = "latest"
+"dnf:git" = "latest"
+"dnf:mingw32-gcc" = "latest"
+"dnf:ninja-build" = "latest"
+"dnf:unzip" = "latest"
+
+[vars]
+msys2 = '{{ get_env(name="MSYS2_ROOT", default="C:/msys64") }}'
+
+[env]
+PATH = """\
+    {% if os() == "windows" %}\
+    {{vars.msys2}}/usr/bin;{{vars.msys2}}/ucrt64/bin;{{vars.msys2}}/mingw32/bin;\
+    {% endif %}{{env.PATH}}"""
+
+[tasks.deps]
+description = "Install CMake, Ninja and 32-bit MinGW"
+run = "mise bootstrap packages apply"
+run_windows = """
+pacman -S --needed --noconfirm curl git unzip mingw-w64-i686-gcc \
+    mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-ninja
+"""
+
+[tasks.setup]
+description = "Download the DttR SDK for the release in dttr-version.txt"
+run = "bash scripts/fetch-dttr.sh"
+
+[tasks.build]
+description = "Build the mod DLL for 32-bit Windows"
+usage = 'arg "[config]" default="debug" { choices "debug" "release" }'
+run = [
+    'cmake -S . -B build -G "Ninja Multi-Config" -DCMAKE_TOOLCHAIN_FILE="{{config_root}}/toolchain.cmake" -DDTTRSDK_DIR=.dttr/sdk',
+    'cmake --build build --config {{usage.config}}',
+]

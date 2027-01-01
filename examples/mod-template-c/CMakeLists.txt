@@ -11,9 +11,7 @@ find_package(DTTRSDK CONFIG QUIET)
 if(NOT DTTRSDK_FOUND)
     message(FATAL_ERROR
         "Could not find the DttR SDK.\n"
-        "Run ./scripts/fetch-dttr.sh on Linux/macOS/Nix, "
-        "run ./scripts/fetch-dttr.ps1 on Windows, "
-        "or configure with -DDTTRSDK_DIR=/path/to/dttr/sdk."
+        "Fetch it with 'mise run setup' or configure with -DDTTRSDK_DIR=/path/to/dttr/sdk."
     )
 endif()
 
