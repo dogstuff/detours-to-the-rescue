@@ -117,7 +117,11 @@ def manifest_public_function_count(manifest: JsonObject, header: str) -> int:
     expect(isinstance(symbols, dict), "top-level symbols must be an object")
 
     symbol_ids = dict(
-        re.findall(r"^\s*(DTTR_PCDOGS_SYMBOL_FUNCTION_ID_\w+)\s*=\s*(\d+),", header, re.MULTILINE)
+        re.findall(
+            r"^\s*(DTTR_PCDOGS_SYMBOL_FUNCTION_ID_\w+)\s*=\s*(\d+),",
+            header,
+            re.MULTILINE,
+        )
     )
     sdk_ids: list[int] = []
     for name, entry in symbols.items():

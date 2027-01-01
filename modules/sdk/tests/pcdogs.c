@@ -333,14 +333,14 @@ static void assert_fixed_glyph_quad_call(
 	const DTTR_TestPEImage *image
 ) {
 	const bool en = fixture_index == DTTR_TEST_PCDOGS_EN;
-	const blueprint_function *text = &DTTR_PCDOGS_FUNCTIONS[
-		en ? DTTR_PCDOGS_SYMBOL_FUNCTION_ID_UI_RENDER_FIXED_ADVANCE_TEXT
-		   : DTTR_PCDOGS_SYMBOL_FUNCTION_ID_UI_RENDER_FIXED_ADVANCE_TEXT_INTERNATIONAL
-	];
-	const blueprint_function *quad = &DTTR_PCDOGS_FUNCTIONS[
-		en ? DTTR_PCDOGS_SYMBOL_FUNCTION_ID_GRAPHICS_RENDER_TEXTURED_QUAD
-		   : DTTR_PCDOGS_SYMBOL_FUNCTION_ID_GRAPHICS_RENDER_TEXTURED_QUAD_EXPLICIT_SIZE
-	];
+	const blueprint_function *text
+		= &DTTR_PCDOGS_FUNCTIONS
+			  [en ? DTTR_PCDOGS_SYMBOL_FUNCTION_ID_UI_RENDER_FIXED_ADVANCE_TEXT
+				  : DTTR_PCDOGS_SYMBOL_FUNCTION_ID_UI_RENDER_FIXED_ADVANCE_TEXT_INTERNATIONAL];
+	const blueprint_function *quad
+		= &DTTR_PCDOGS_FUNCTIONS
+			  [en ? DTTR_PCDOGS_SYMBOL_FUNCTION_ID_GRAPHICS_RENDER_TEXTURED_QUAD
+				  : DTTR_PCDOGS_SYMBOL_FUNCTION_ID_GRAPHICS_RENDER_TEXTURED_QUAD_EXPLICIT_SIZE];
 	assert_true(dttr_test_fixture_required(text->required, fixture_index));
 	assert_true(dttr_test_fixture_required(quad->required, fixture_index));
 	const uintptr_t text_entry = blueprint_function_site(fixture, text, image);
@@ -352,7 +352,8 @@ static void assert_fixed_glyph_quad_call(
 	memcpy(&displacement, image->image + call + 1, sizeof(displacement));
 	assert_int_equal(dttr_test_offset_site(call + 5, displacement), quad_entry);
 
-	// Both callers read a stack local, then release the pushed arguments with ADD ESP, imm8.
+	// Both callers read a stack local, then release the pushed arguments with ADD ESP,
+	// imm8.
 	assert_memory_equal(image->image + call + 9, "\x83\xC4", 2);
 	assert_int_equal(image->image[call + 11], quad->stack_param_bytes);
 }

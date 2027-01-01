@@ -10996,9 +10996,7 @@ stable.fn(
 )
 
 textured_quad_params = [
-    param(
-        "uint32_t", "packed_xy", doc="Packed signed 16-bit screen-space x/y origin."
-    ),
+    param("uint32_t", "packed_xy", doc="Packed signed 16-bit screen-space x/y origin."),
     param(
         "Material_TableEntry*",
         "material",

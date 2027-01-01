@@ -254,7 +254,11 @@ def computed_function(row: object) -> ComputedFunction:
         ),
         docs=doc_text(symbol_doc(SymbolDocKind.FUNCTION, row)),
         unstable=bool(row.unstable),
-        sdk_id=f"DTTR_PCDOGS_FUNCTION_{row.symbol_id}" if row.public_index is not None else None,
+        sdk_id=(
+            f"DTTR_PCDOGS_FUNCTION_{row.symbol_id}"
+            if row.public_index is not None
+            else None
+        ),
         symbol_id=f"DTTR_PCDOGS_SYMBOL_FUNCTION_ID_{row.symbol_id}",
     )
 

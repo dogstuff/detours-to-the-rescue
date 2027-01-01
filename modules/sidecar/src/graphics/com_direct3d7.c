@@ -23,10 +23,8 @@ void dttr_graphics_com_set_ps1_brightness(bool enabled) {
 		return;
 	}
 
-
-	d3d7_device->vtbl->SetTextureStageState(
-		d3d7_device, 0, DTTR_D3DTSS_PS1_BRIGHTNESS, enabled
-	);
+	d3d7_device->vtbl
+		->SetTextureStageState(d3d7_device, 0, DTTR_D3DTSS_PS1_BRIGHTNESS, enabled);
 }
 
 DTTR_COM_QI_SELF(d3d7_query_interface, DTTR_Graphics_COM_Direct3D7)
