@@ -53,11 +53,11 @@ prepare-build: setup-build
 
 # Default debug build.
 build: prepare-build
-    cmake --build "{{ build-dir }}" --config "{{ build-config-debug }}"
+    cmake --build "{{ build-dir }}" --config "{{ build-config-debug }}" --target dttr_dist
 
 # Optimized release build.
 build-release: prepare-build
-    cmake --build "{{ build-dir }}" --config "{{ build-config-release }}"
+    cmake --build "{{ build-dir }}" --config "{{ build-config-release }}" --target dttr_dist
 
 # Keep the short test entrypoint aligned with the full suite.
 test: test-all
