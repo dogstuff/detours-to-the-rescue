@@ -17,8 +17,13 @@ find_program(CMAKE_RANLIB i686-w64-mingw32-gcc-ranlib REQUIRED)
 # Link the compiler runtime into test executables as well as the distribution.
 add_link_options(-static)
 
-get_filename_component(DTTR_TOOLCHAIN_DIR "${CMAKE_CURRENT_LIST_DIR}/../.toolchain/mise" ABSOLUTE)
-set(DTTR_SIDECAR_CACHED_SDL3GPU_SHADER_DIR "${DTTR_TOOLCHAIN_DIR}/shaders")
+if(DEFINED ENV{DTTR_TOOLCHAIN_DIR})
+    # Containers keep libraries in the image and read shaders from the checkout.
+    set(DTTR_TOOLCHAIN_DIR "$ENV{DTTR_TOOLCHAIN_DIR}")
+else()
+    get_filename_component(DTTR_TOOLCHAIN_DIR "${CMAKE_CURRENT_LIST_DIR}/../.toolchain/mise" ABSOLUTE)
+    set(DTTR_SIDECAR_CACHED_SDL3GPU_SHADER_DIR "${DTTR_TOOLCHAIN_DIR}/shaders")
+endif()
 
 # Keep host tools on PATH, but never link the host's SDL or cmocka.
 set(CMAKE_FIND_ROOT_PATH "${DTTR_TOOLCHAIN_DIR}")

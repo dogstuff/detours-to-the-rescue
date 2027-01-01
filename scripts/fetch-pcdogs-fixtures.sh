@@ -8,7 +8,6 @@ fi
 
 fixtures_archive=${PCDOGS_FIXTURES_ARCHIVE:-gamefiles.tar.gz}
 fixtures_dir=${PCDOGS_FIXTURES_DIR:-gamefiles}
-secure_dir=.secure_files
 
 case "$fixtures_dir" in
   "" | /* | *..*)
@@ -17,16 +16,18 @@ case "$fixtures_dir" in
     ;;
 esac
 
-rm -rf "$secure_dir" "$fixtures_dir"
-mkdir -p "$secure_dir" "$fixtures_dir"
+archive=$(mktemp)
+trap 'rm -f "$archive"' EXIT
 
 glab auth login \
   --job-token "$CI_JOB_TOKEN" \
   --hostname "${CI_SERVER_FQDN:-gitlab.com}" \
   --api-protocol "${CI_SERVER_PROTOCOL:-https}"
-glab -R "$CI_PROJECT_PATH" securefile download --all --output-dir="$secure_dir"
 
-tar -xzf "$secure_dir/$fixtures_archive" -C "$fixtures_dir" --strip-components=1
+glab -R "$CI_PROJECT_PATH" securefile download --name "$fixtures_archive" --path "$archive"
+
+mkdir -p "$fixtures_dir"
+tar -xzf "$archive" -C "$fixtures_dir" --strip-components=1
 
 test -n "$(find "$fixtures_dir" -type f -print -quit)" || {
   echo "No PCDOGS fixtures found in $fixtures_dir." >&2

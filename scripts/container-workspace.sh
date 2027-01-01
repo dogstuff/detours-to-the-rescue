@@ -24,7 +24,21 @@ dttr_prepare_container_workspace() {
   DTTR_CONTAINER_STAGED=1
   mkdir -p "$DTTR_CONTAINER_WORKSPACE"
 
-  tar "$@" -C "$root" -cf - . \
+  local excludes=(
+    --exclude='./.cache'
+    --exclude='./.direnv'
+    --exclude='./.git'
+    --exclude='./.worktrees'
+    --exclude='./build*'
+    --exclude='./docs/build'
+    --exclude='./gamefiles'
+    --exclude='./gamefiles.tar.gz'
+    --exclude='./.venv'
+    --exclude='./.toolchain'
+    --exclude='node_modules'
+  )
+
+  tar "${excludes[@]}" "$@" -C "$root" -cf - . \
     | tar -C "$DTTR_CONTAINER_WORKSPACE" -xf -
 }
 

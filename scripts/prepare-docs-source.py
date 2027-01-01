@@ -338,7 +338,7 @@ def resolve_docs_download_versions() -> DocsDownloadVersions:
         raise ValueError(f"invalid DTTR_DOCS_STABLE_VERSION: {stable}")
 
     if not nightly:
-        # Scheduled Pages deployment waits for this pipeline's package:nightly.
+        # Scheduled Pages deployment waits for the nightly packages to finish uploading.
         default_branch = os.environ.get("CI_DEFAULT_BRANCH", "")
         if (
             os.environ.get("CI_PIPELINE_SOURCE") == "schedule"

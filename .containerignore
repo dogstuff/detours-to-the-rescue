@@ -1,7 +1,6 @@
-.cache
-.direnv
-.git
-.toolchain
-.venv
-build
-results
+*
+!mise.toml
+!mise.lock
+!mingw.toml
+!requirements.txt
+!scripts/setup-mingw.py

@@ -197,7 +197,8 @@ def main():
     compiler = subprocess.check_output([gcc, "-v"], stderr=subprocess.STDOUT)
     TOOLS.mkdir(parents=True, exist_ok=True)
 
-    install_shaders(config["shaders"]["url"])
+    if os.getenv("DTTR_SKIP_SHADERS") != "1":
+        install_shaders(config["shaders"]["url"])
 
     prepare_library("sdl3", config["sdl3"], install_sdl)
     prepare_library("sdl3_mixer", config["sdl3_mixer"], install_sdl)

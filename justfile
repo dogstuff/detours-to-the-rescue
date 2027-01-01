@@ -26,7 +26,7 @@ docs-config := "docs/zensical.toml"
 docs-source-dir := build-dir + "/docs-source"
 doxyfile := "docs/doxyfile.ini"
 
-git-short-sha := `git rev-parse --short HEAD`
+git-short-sha := `printenv GIT_SHORT_SHA || git rev-parse --short HEAD`
 dttr-version := env_var_or_default("DTTR_VERSION", git-short-sha)
 dttr-mods-enabled := env_var_or_default("DTTR_MODS_ENABLED", "OFF")
 
@@ -104,14 +104,13 @@ update-cached-sdl3gpu-shaders:
     bash ./modules/sidecar/scripts/build-shaders.sh "{{ cached-sdl3gpu-shaders-dir }}"
 
 # Build the project in a container for stable artifacts.
-build-container:
-    {{ docker }} build --platform "{{ container-platform }}" -t "{{ container-image }}" -f "{{ build-containerfile }}" "{{ justfile_directory() }}"
+build-container: ci-build-shaders-container
+    {{ docker }} build --target build --platform "{{ container-platform }}" -t "{{ container-image }}" -f "{{ build-containerfile }}" "{{ justfile_directory() }}"
     bash ./scripts/build-container.sh \
       "{{ justfile_directory() }}" \
       "{{ docker }}" \
       "{{ container-image }}" \
       "{{ container-platform }}" \
-      ".toolchain" \
       "build-container" \
       "{{ dttr-version }}" \
       "{{ git-short-sha }}" \
@@ -122,8 +121,7 @@ build-shader-container:
     {{ docker }} build --platform "{{ container-platform }}" -t "{{ shader-container-image }}" -f "{{ shader-containerfile }}" "{{ justfile_directory() }}"
 
 # Regenerate and verify SDL3 GPU shader cache inside the shader-only container.
-ci-build-shaders-container:
-    {{ docker }} build --platform "{{ container-platform }}" -t "{{ shader-container-image }}" -f "{{ shader-containerfile }}" "{{ justfile_directory() }}"
+ci-build-shaders-container: build-shader-container
     bash ./scripts/build-shaders-container.sh \
       "{{ justfile_directory() }}" \
       "{{ docker }}" \
@@ -155,7 +153,7 @@ build-docs: setup-build
 serve-docs port="3000": build-docs
     python3 -m http.server "{{ port }}" --bind 127.0.0.1 --directory "{{ docs-build-dir }}"
 
-# Build the CTest binaries used by downstream CI test and docs jobs.
+# Build all CTest binaries without running them.
 ci-build-tests: setup-build
     cmake --build "{{ build-dir }}" --config "{{ build-config-debug }}" --parallel "{{ test-jobs }}" --target dttr_tests
 
