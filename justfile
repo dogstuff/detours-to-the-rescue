@@ -15,8 +15,8 @@ build-config-debug := "debug"
 build-config-release := "release"
 test-jobs := env_var_or_default("TEST_JOBS", "8")
 
-toolchain-dir := ".toolchain"
-toolchain-file := ".toolchain/toolchain.cmake"
+toolchain-dir := if env_var_or_default("DTTR_MISE", "") == "1" { ".toolchain/mise" } else { ".toolchain" }
+toolchain-file := toolchain-dir + "/toolchain.cmake"
 
 cached-sdl3gpu-shaders-dir := "modules/sidecar/shaders/cache/sdl3gpu"
 
@@ -110,7 +110,7 @@ build-container:
       "{{ docker }}" \
       "{{ container-image }}" \
       "{{ container-platform }}" \
-      "{{ toolchain-dir }}" \
+      ".toolchain" \
       "build-container" \
       "{{ dttr-version }}" \
       "{{ git-short-sha }}" \

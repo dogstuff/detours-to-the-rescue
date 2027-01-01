@@ -4,6 +4,10 @@ set(CMAKE_CONFIGURATION_TYPES "debug;release" CACHE STRING "Available build conf
 
 project(dttr VERSION 0.0.1 LANGUAGES C CXX ASM)
 
+if(NOT DEFINED DTTR_TOOLCHAIN_DIR)
+  set(DTTR_TOOLCHAIN_DIR "${CMAKE_SOURCE_DIR}/.toolchain")
+endif()
+
 set(CMAKE_C_STANDARD 17)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
@@ -39,7 +43,7 @@ if(BUILD_TESTING)
 endif()
 
 if(NOT WIN32)
-  message(FATAL_ERROR "Windows only. Enter the Nix dev shell and use .toolchain/toolchain.cmake")
+  message(FATAL_ERROR "Windows only. Run mise run setup and build with just build, or use the Nix dev shell.")
 endif()
 
 enable_language(RC)

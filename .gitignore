@@ -2,6 +2,7 @@
 /.cache/
 /.direnv/
 /.toolchain/
+/.venv/
 /.worktrees/
 /gamefiles/
 /gamefiles.tar.gz

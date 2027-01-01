@@ -19,10 +19,10 @@ endmacro()
 function(dttr_configure_runtime_dependencies)
 	set(DTTR_TOOLCHAIN_TARGET "i686-w64-mingw32")
 	set(DTTR_SDL3_RUNTIME_DIR
-		"${CMAKE_SOURCE_DIR}/.toolchain/sdl3/${DTTR_TOOLCHAIN_TARGET}/bin"
+		"${DTTR_TOOLCHAIN_DIR}/sdl3/${DTTR_TOOLCHAIN_TARGET}/bin"
 	)
 	set(DTTR_SDL3_MIXER_RUNTIME_DIR
-		"${CMAKE_SOURCE_DIR}/.toolchain/sdl3_mixer/${DTTR_TOOLCHAIN_TARGET}/bin"
+		"${DTTR_TOOLCHAIN_DIR}/sdl3_mixer/${DTTR_TOOLCHAIN_TARGET}/bin"
 	)
 	set(DTTR_SDL3_RUNTIME_DLL "${DTTR_SDL3_RUNTIME_DIR}/SDL3.dll")
 
@@ -35,7 +35,7 @@ function(dttr_configure_runtime_dependencies)
 endfunction()
 
 function(dttr_configure_ffmpeg)
-	set(DTTR_FFMPEG_DIR "${CMAKE_SOURCE_DIR}/.toolchain/ffmpeg")
+	set(DTTR_FFMPEG_DIR "${DTTR_TOOLCHAIN_DIR}/ffmpeg")
 	set(DTTR_FFMPEG_LIBS avformat avcodec avutil swscale swresample)
 	set(DTTR_FFMPEG_TARGETS ${DTTR_FFMPEG_LIBS})
 	list(TRANSFORM DTTR_FFMPEG_TARGETS PREPEND "ffmpeg_")
@@ -47,7 +47,7 @@ function(dttr_configure_ffmpeg)
 	if(NOT DTTR_FFMPEG_RUNTIME_DLLS)
 		message(FATAL_ERROR
 			"FFmpeg runtime DLLs missing in ${DTTR_FFMPEG_DIR}/bin. "
-			"Run toolchain/bootstrap first."
+			"Run mise run setup or re-enter the Nix dev shell."
 		)
 	endif()
 
@@ -59,7 +59,7 @@ function(dttr_configure_ffmpeg)
 			message(FATAL_ERROR
 				"Missing FFmpeg import library: "
 				"${DTTR_FFMPEG_DIR}/lib/lib${DTTR_FFMPEG_LIB}.dll.a. "
-				"Run toolchain/bootstrap first."
+				"Run mise run setup or re-enter the Nix dev shell."
 			)
 		endif()
 
@@ -143,7 +143,7 @@ function(dttr_add_icon_asset_command
 endfunction()
 
 function(dttr_configure_icon_assets)
-	find_program(DTTR_MAGICK magick REQUIRED)
+	find_program(DTTR_MAGICK NAMES magick convert REQUIRED)
 	find_program(DTTR_RSVG_CONVERT rsvg-convert REQUIRED)
 	find_program(DTTR_XXD xxd REQUIRED)
 
@@ -266,7 +266,7 @@ function(dttr_copy_modding_sdk_distribution target output_dir)
 	set(DTTR_CIMGUI_DIR "${CMAKE_SOURCE_DIR}/vendor/cimgui")
 	set(DTTR_CIMGUI_IMGUI_DIR "${DTTR_CIMGUI_DIR}/imgui")
 	set(DTTR_CIMGUI_BACKENDS_DIR "${DTTR_CIMGUI_IMGUI_DIR}/backends")
-	set(DTTR_SDL3_LICENSE "${CMAKE_SOURCE_DIR}/.toolchain/sdl3/LICENSE.txt")
+	set(DTTR_SDL3_LICENSE "${DTTR_TOOLCHAIN_DIR}/sdl3/LICENSE.txt")
 
 	set(DTTR_COPY_MODDING_SDK_LICENSE_COMMAND)
 	if(EXISTS "${DTTR_SDL3_LICENSE}")

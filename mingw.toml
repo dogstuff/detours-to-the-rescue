@@ -1,0 +1,52 @@
+[sdl3]
+version = "3.4.12"
+url = "https://github.com/libsdl-org/SDL/releases/download/release-{version}/SDL3-devel-{version}-mingw.tar.gz"
+sha256 = "ea8071241b934e1feec0337f7d78807a5004de9a500dba1942aaf615a988d7a2"
+
+[sdl3_mixer]
+version = "3.2.4"
+url = "https://github.com/libsdl-org/SDL_mixer/releases/download/release-{version}/SDL3_mixer-devel-{version}-mingw.tar.gz"
+sha256 = "2ff5f59be4683e0afb4339c4fa73c6228651e52d37b040ecf80da08edb3cecd6"
+
+# Set CMAKE_BUILD_PARALLEL_LEVEL to limit cmocka and FFmpeg build jobs.
+[cmocka]
+version = "2.0.1"
+url = "https://cmocka.org/files/2.0/cmocka-{version}.tar.xz"
+sha256 = "3f3533382ba29ab3abf5c4f4b27b79d165f0df51ea587de749b11b68b4019180"
+options = [
+    "-DCMAKE_BUILD_TYPE=Release",
+    "-DBUILD_SHARED_LIBS=OFF",
+    "-DWITH_EXAMPLES=OFF",
+]
+
+[ffmpeg]
+version = "8.1"
+url = "https://ffmpeg.org/releases/ffmpeg-{version}.tar.xz"
+sha256 = "b072aed6871998cce9b36e7774033105ca29e33632be5b6347f3206898e0756a"
+
+# Keep RPL video and MP3 playback in sync with the release build in flake.nix.
+options = [
+    "--disable-everything",
+    "--disable-autodetect",
+    "--disable-programs",
+    "--disable-doc",
+    "--disable-debug",
+    "--disable-network",
+    "--disable-avdevice",
+    "--disable-avfilter",
+    "--enable-small",
+    "--enable-gpl",
+    "--disable-static",
+    "--enable-shared",
+    "--enable-protocol=file",
+    "--enable-demuxer=rpl,mp3",
+    "--enable-parser=mpegaudio",
+    "--enable-decoder=mp3float,escape124,escape130",
+    "--enable-decoder=pcm_s16le,pcm_s8,pcm_u8,pcm_vidc",
+    "--enable-decoder=adpcm_ima_ea_sead,adpcm_ima_escape",
+]
+
+# Set DTTR_SHADER_CACHE to use local files. Remove .toolchain/mise/shaders
+# to fetch the latest successful CI build again.
+[shaders]
+url = "https://gitlab.com/api/v4/projects/dogstuff%2Fdetours-to-the-rescue/jobs/artifacts/main/download?job=prepare%3Ashaders"

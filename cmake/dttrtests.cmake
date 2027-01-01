@@ -2,7 +2,7 @@
 
 # Locates cmocka for Windows test executables and records the DLL directory for Wine runs.
 function(dttr_find_cmocka)
-    find_package(cmocka CONFIG QUIET PATHS "${CMAKE_SOURCE_DIR}/.toolchain/cmocka")
+    find_package(cmocka CONFIG QUIET PATHS "${DTTR_TOOLCHAIN_DIR}/cmocka")
 
     set(dttr_cmocka_target "")
     set(dttr_cmocka_runtime_dir "")

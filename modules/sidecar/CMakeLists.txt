@@ -30,7 +30,9 @@ option(
     "Copy cached SDL3 GPU shader blobs instead of compiling them with host shader tools"
     ${DTTR_USE_CACHED_SDL3GPU_SHADERS_DEFAULT}
 )
-set(DTTR_SIDECAR_CACHED_SDL3GPU_SHADER_DIR "${CMAKE_CURRENT_SOURCE_DIR}/shaders/cache/sdl3gpu")
+if(NOT DEFINED DTTR_SIDECAR_CACHED_SDL3GPU_SHADER_DIR)
+    set(DTTR_SIDECAR_CACHED_SDL3GPU_SHADER_DIR "${CMAKE_CURRENT_SOURCE_DIR}/shaders/cache/sdl3gpu")
+endif()
 set(DTTR_SIDECAR_CACHED_SDL3GPU_SHADER_INPUTS
     "${DTTR_SIDECAR_CACHED_SDL3GPU_SHADER_DIR}/sdl3gpu_shaders.h"
     "${DTTR_SIDECAR_CACHED_SDL3GPU_SHADER_DIR}/shaders/basic.frag.dxbc"

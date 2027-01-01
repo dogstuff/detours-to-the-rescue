@@ -1,0 +1,46 @@
+[tools]
+just = "1"
+uv = "latest"
+node = "24"
+
+[bootstrap.packages]
+"brew:bash" = { os = "macos" }
+"brew:cmake" = { os = "macos" }
+"brew:doxygen" = { os = "macos" }
+"brew:glab" = { os = "macos" }
+"brew:imagemagick" = { os = "macos" }
+"brew:librsvg" = { os = "macos" }
+"brew:mingw-w64" = { os = "macos" }
+"brew:nasm" = { os = "macos" }
+"brew:ninja" = { os = "macos" }
+"brew:pkgconf" = { os = "macos" }
+
+"apt:build-essential" = "latest"
+"apt:cmake" = "latest"
+"apt:curl" = "latest"
+"apt:doxygen" = "latest"
+"apt:g++-mingw-w64-i686" = "latest"
+"apt:glab" = "latest"
+"apt:imagemagick" = "latest"
+"apt:librsvg2-bin" = "latest"
+"apt:nasm" = "latest"
+"apt:ninja-build" = "latest"
+"apt:pkg-config" = "latest"
+"apt:xxd" = "latest"
+"apt:zip" = "latest"
+
+[env]
+_.path = [".venv/bin"]
+VIRTUAL_ENV = "{{config_root}}/.venv"
+
+BUILD_DIR = '{{ get_env(name="BUILD_DIR", default="build-mise") }}'
+DTTR_MISE = "1"
+DTTR_USE_CACHED_SDL3GPU_SHADERS = '{{ get_env(name="DTTR_USE_CACHED_SDL3GPU_SHADERS", default="ON") }}'
+
+[tasks.setup]
+description = "Prepare the development toolchain for DttR."
+run = """
+uv venv --allow-existing --python 3.14
+uv pip install --python .venv/bin/python -r requirements.txt black 'clang-format==22.*' zensical
+.venv/bin/python scripts/setup-mingw.py
+"""

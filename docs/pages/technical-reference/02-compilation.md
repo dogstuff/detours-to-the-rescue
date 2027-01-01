@@ -1,16 +1,32 @@
 ---
 title: "Compiling the Project"
-description: "Build the project from source with the Nix MinGW toolchain, CMake presets, generated headers, tests, and release packaging."
+description: "Cross-compile DttR for 32-bit Windows with mise or Nix, run the tests and package a release."
 seo_type: "article"
 ---
 
 # Compiling the Project
 
-Use the [Nix](https://github.com/NixOS/nix) shell for local Windows builds. It provides MinGW, project dependencies, and the expected build tools.
+Build DttR for 32-bit Windows with [mise](https://mise.jdx.dev/) or [Nix](https://github.com/NixOS/nix).
 
 !!! info "Windows Builds"
 
     On Windows, use WSL with the Nix flow below.
+
+## mise
+
+Run from the repository root on Linux (apt) or macOS (Apple Silicon).
+On macOS, you'll need to install Homebrew and the Xcode Command Line Tools first.
+
+```sh
+mise trust
+mise bootstrap packages apply
+mise install --locked
+mise run setup
+mise exec -- just build
+# Output: build-mise/dist/debug/
+```
+
+With mise activated, you can omit `mise exec --`.
 
 ## Nix Flake
 
