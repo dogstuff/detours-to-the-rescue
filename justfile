@@ -15,10 +15,6 @@ build-config-debug := "debug"
 build-config-release := "release"
 test-jobs := env_var_or_default("TEST_JOBS", "8")
 
-use-mise := env_var_or_default("DTTR_MISE", "")
-toolchain-dir := if use-mise == "1" { ".toolchain/mise" } else { ".toolchain" }
-toolchain-file := if use-mise == "1" { "cmake/mingw32.cmake" } else { ".toolchain/toolchain.cmake" }
-
 cached-sdl3gpu-shaders-dir := "modules/sidecar/shaders/cache/sdl3gpu"
 
 docs-build-dir := "docs/build"
@@ -34,8 +30,7 @@ test-deps-required := env_var_or_default("TEST_DEPS_REQUIRED", "ON")
 pcdogs-fixtures-required := env_var_or_default("PCDOGS_FIXTURES_REQUIRED", "ON")
 pcdogs-fixtures-dir := env_var_or_default("PCDOGS_FIXTURES_DIR", "gamefiles")
 
-host-cached-sdl3gpu-default := `test "$(uname -s)" = Darwin && printf ON || printf OFF`
-use-cached-sdl3gpu-shaders := env_var_or_default("DTTR_USE_CACHED_SDL3GPU_SHADERS", host-cached-sdl3gpu-default)
+use-cached-sdl3gpu-shaders := env_var_or_default("DTTR_USE_CACHED_SDL3GPU_SHADERS", "ON")
 
 docker := env_var_or_default("DOCKER", "podman")
 container-image := "dttr-toolchain"
@@ -48,15 +43,12 @@ shader-containerfile := "shader.Containerfile"
 _default:
     @just --list
 
-# Configure the build; generated artifacts are produced by CMake in the build tree.
-prepare-build: setup-build
-
-# Default debug build.
-build: prepare-build
+# Build the debug distribution.
+build: setup-build
     cmake --build "{{ build-dir }}" --config "{{ build-config-debug }}" --target dttr_dist
 
-# Optimized release build.
-build-release: prepare-build
+# Build the release distribution.
+build-release: setup-build
     cmake --build "{{ build-dir }}" --config "{{ build-config-release }}" --target dttr_dist
 
 # Keep the short test entrypoint aligned with the full suite.
@@ -77,8 +69,7 @@ test-sidecar: setup-build
 
 # Configure the cross-compiled Ninja build.
 setup-build:
-    cmake -G "Ninja Multi-Config" -B "{{ build-dir }}" \
-      -DCMAKE_TOOLCHAIN_FILE="{{ toolchain-file }}" \
+    cmake --preset mingw32 -B "{{ build-dir }}" \
       -DDTTR_VERSION="{{ dttr-version }}" \
       -DDTTR_MODS_ENABLED={{ dttr-mods-enabled }} \
       -DTEST_DEPS_REQUIRED={{ test-deps-required }} \
@@ -88,7 +79,7 @@ setup-build:
 
 # Remove generated build and toolchain state.
 clean:
-    rm -rf "{{ build-dir }}" "{{ toolchain-dir }}"
+    rm -rf "{{ build-dir }}" .toolchain
 
 # Compile sidecar shader assets through the CMake build graph.
 build-shaders: setup-build

@@ -1,28 +1,20 @@
 {
-  "version": 6,
-  "cmakeMinimumRequired": {
-    "major": 3,
-    "minor": 20,
-    "patch": 0
-  },
+  "version": 2,
   "configurePresets": [
     {
-      "name": "mingw32-nix",
-      "displayName": "MinGW32 (Nix)",
-      "description": "Cross-compile for Windows with the Nix MinGW32 toolchain",
+      "name": "mingw32",
+      "displayName": "32-bit Windows",
       "generator": "Ninja Multi-Config",
       "binaryDir": "${sourceDir}/build",
-      "toolchainFile": "${sourceDir}/.toolchain/toolchain.cmake",
       "cacheVariables": {
-        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/cmake/mingw32.cmake",
         "DTTR_MODS_ENABLED": "OFF"
       }
     },
     {
-      "name": "mingw32-nix-modding",
-      "displayName": "MinGW32 (Nix, modding)",
-      "description": "Reconfigure the MinGW32 build tree with modding enabled",
-      "inherits": "mingw32-nix",
+      "name": "mingw32-modding",
+      "displayName": "32-bit Windows with modding",
+      "inherits": "mingw32",
       "cacheVariables": {
         "DTTR_MODS_ENABLED": "ON"
       }
@@ -30,14 +22,15 @@
   ],
   "buildPresets": [
     {
-      "name": "mingw32-nix",
-      "configurePreset": "mingw32-nix",
-      "configuration": "debug"
+      "name": "mingw32",
+      "configurePreset": "mingw32",
+      "configuration": "debug",
+      "targets": ["dttr_dist"]
     },
     {
-      "name": "mingw32-nix-modding",
-      "configurePreset": "mingw32-nix-modding",
-      "configuration": "debug"
+      "name": "mingw32-modding",
+      "inherits": "mingw32",
+      "configurePreset": "mingw32-modding"
     }
   ]
 }

@@ -41,10 +41,6 @@ _.path = """\
 
 VIRTUAL_ENV = "{{config_root}}/.venv"
 
-BUILD_DIR = '{{ get_env(name="BUILD_DIR", default="build-mise") }}'
-DTTR_MISE = "1"
-DTTR_USE_CACHED_SDL3GPU_SHADERS = '{{ get_env(name="DTTR_USE_CACHED_SDL3GPU_SHADERS", default="ON") }}'
-
 [tasks.deps]
 description = "Install host build tools"
 run = "mise bootstrap packages apply"

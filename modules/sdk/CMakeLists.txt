@@ -99,9 +99,9 @@ execute_process(
 )
 if(NOT DTTR_PCDOGS_PYTHON_MODULE_STATUS EQUAL 0)
     message(FATAL_ERROR
-        "PCDOGS SDK scripts require Python modules from requirements.txt "
-        "(mako, pefile, pydantic>=2). Install them for ${Python3_EXECUTABLE} or use nix develop. "
-        "Import error: ${DTTR_PCDOGS_PYTHON_MODULE_ERROR}"
+        "The SDK generator needs Mako, pefile and Pydantic 2 or later. "
+        "Install them with 'mise run setup'.\n"
+        "${Python3_EXECUTABLE}: ${DTTR_PCDOGS_PYTHON_MODULE_ERROR}"
     )
 endif()
 

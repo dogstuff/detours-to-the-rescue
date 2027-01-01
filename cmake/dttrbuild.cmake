@@ -47,7 +47,7 @@ function(dttr_configure_ffmpeg)
 	if(NOT DTTR_FFMPEG_RUNTIME_DLLS)
 		message(FATAL_ERROR
 			"FFmpeg runtime DLLs missing in ${DTTR_FFMPEG_DIR}/bin. "
-			"Run mise run setup or re-enter the Nix dev shell."
+			"Install the build dependencies with 'mise run setup'."
 		)
 	endif()
 
@@ -59,7 +59,7 @@ function(dttr_configure_ffmpeg)
 			message(FATAL_ERROR
 				"Missing FFmpeg import library: "
 				"${DTTR_FFMPEG_DIR}/lib/lib${DTTR_FFMPEG_LIB}.dll.a. "
-				"Run mise run setup or re-enter the Nix dev shell."
+				"Install the build dependencies with 'mise run setup'."
 			)
 		endif()
 

@@ -24,7 +24,7 @@ version = "8.1"
 url = "https://ffmpeg.org/releases/ffmpeg-{version}.tar.xz"
 sha256 = "b072aed6871998cce9b36e7774033105ca29e33632be5b6347f3206898e0756a"
 
-# Keep RPL video and MP3 playback in sync with the release build in flake.nix.
+# The game uses RPL video and MP3 audio.
 options = [
     "--disable-everything",
     "--disable-autodetect",
@@ -46,7 +46,7 @@ options = [
     "--enable-decoder=adpcm_ima_ea_sead,adpcm_ima_escape",
 ]
 
-# Set DTTR_SHADER_CACHE to use local files. Remove .toolchain/mise/shaders
+# Set DTTR_SHADER_CACHE to use local files. Remove .toolchain/shaders
 # to fetch the latest successful CI build again.
 [shaders]
 url = "https://gitlab.com/api/v4/projects/dogstuff%2Fdetours-to-the-rescue/jobs/artifacts/main/download?job=prepare%3Ashaders"

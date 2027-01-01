@@ -21,7 +21,7 @@ try:
     from mako.template import Template
 except ImportError as exc:
     raise SystemExit(
-        "generate_tests.py requires Mako; install it or enter the Nix dev shell."
+        "generate_tests.py requires Mako. Install it with 'mise run setup'."
     ) from exc
 
 ENUM_PREFIXES = {

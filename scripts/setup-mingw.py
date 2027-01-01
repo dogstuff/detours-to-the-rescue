@@ -12,7 +12,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-TOOLS = ROOT / ".toolchain/mise"
+TOOLS = ROOT / ".toolchain"
 TARGET = "i686-w64-mingw32"
 
 SHADER_DIR = "modules/sidecar/shaders/cache/sdl3gpu"
@@ -187,7 +187,7 @@ def main():
     gcc = f"{TARGET}-gcc"
 
     if not shutil.which(gcc):
-        raise SystemExit("Missing i686 MinGW. Run mise run deps first.")
+        raise SystemExit("Install 32-bit MinGW with 'mise run deps'.")
 
     path = Path(os.getenv("DTTR_MINGW_CONFIG", ROOT / "mingw.toml"))
 

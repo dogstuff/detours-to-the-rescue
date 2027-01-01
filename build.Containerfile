@@ -29,9 +29,7 @@ RUN DTTR_SKIP_SHADERS=1 UV_NO_CACHE=1 mise run setup \
 
 ENV PATH="/opt/dttr/.venv/bin:/opt/node-bin:$PATH" \
     VIRTUAL_ENV=/opt/dttr/.venv \
-    DTTR_MISE=1 \
-    DTTR_TOOLCHAIN_DIR=/opt/dttr/.toolchain/mise \
-    DTTR_USE_CACHED_SDL3GPU_SHADERS=ON
+    DTTR_TOOLCHAIN_DIR=/opt/dttr/.toolchain
 
 WORKDIR /workspace
 

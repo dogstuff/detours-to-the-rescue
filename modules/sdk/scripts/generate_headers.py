@@ -21,7 +21,7 @@ try:
     from mako.template import Template
 except ImportError as exc:
     raise SystemExit(
-        "generate_headers.py requires Mako; install it or enter the Nix dev shell."
+        "generate_headers.py requires Mako. Install it with 'mise run setup'."
     ) from exc
 
 CC_ENUM = {

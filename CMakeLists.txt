@@ -4,8 +4,8 @@ set(CMAKE_CONFIGURATION_TYPES "debug;release" CACHE STRING "Available build conf
 
 project(dttr VERSION 0.0.1 LANGUAGES C CXX ASM)
 
-if(NOT DEFINED DTTR_TOOLCHAIN_DIR)
-  set(DTTR_TOOLCHAIN_DIR "${CMAKE_SOURCE_DIR}/.toolchain")
+if(NOT WIN32 OR NOT DTTR_TOOLCHAIN_DIR)
+  message(FATAL_ERROR "DttR targets 32-bit Windows. Configure with 'cmake --preset mingw32'.")
 endif()
 
 set(CMAKE_C_STANDARD 17)
@@ -38,12 +38,8 @@ set(PCDOGS_FIXTURES_DIR "gamefiles" CACHE PATH "Directory containing PCDOGS fixt
 include(CTest)
 if(BUILD_TESTING)
   include(dttrtests)
-  dttr_find_cmocka()
+  find_package(cmocka CONFIG QUIET PATHS "${DTTR_TOOLCHAIN_DIR}/cmocka" NO_DEFAULT_PATH)
   add_custom_target(dttr_tests)
-endif()
-
-if(NOT WIN32)
-  message(FATAL_ERROR "Windows only. Run mise run setup and build with just build, or use the Nix dev shell.")
 endif()
 
 enable_language(RC)

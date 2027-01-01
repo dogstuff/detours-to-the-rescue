@@ -21,7 +21,7 @@ if(DEFINED ENV{DTTR_TOOLCHAIN_DIR})
     # Containers keep libraries in the image and read shaders from the checkout.
     set(DTTR_TOOLCHAIN_DIR "$ENV{DTTR_TOOLCHAIN_DIR}")
 else()
-    get_filename_component(DTTR_TOOLCHAIN_DIR "${CMAKE_CURRENT_LIST_DIR}/../.toolchain/mise" ABSOLUTE)
+    get_filename_component(DTTR_TOOLCHAIN_DIR "${CMAKE_CURRENT_LIST_DIR}/../.toolchain" ABSOLUTE)
     set(DTTR_SIDECAR_CACHED_SDL3GPU_SHADER_DIR "${DTTR_TOOLCHAIN_DIR}/shaders")
 endif()
 

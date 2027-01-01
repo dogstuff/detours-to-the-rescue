@@ -40,7 +40,7 @@ target_include_directories(dttr_test_support PUBLIC
     "${DTTR_COMMON_TEST_SOURCE_DIR}/include"
 )
 target_link_libraries(dttr_test_support PUBLIC
-    ${DTTR_CMOCKA_TARGET}
+    cmocka::cmocka
     common
     physfs-static
     sds

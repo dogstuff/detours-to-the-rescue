@@ -1,59 +1,7 @@
 # Shared CTest and cmocka helpers for DttR's first-party test suites.
 
-# Locates cmocka for Windows test executables and records the DLL directory for Wine runs.
-function(dttr_find_cmocka)
-    find_package(cmocka CONFIG QUIET PATHS "${DTTR_TOOLCHAIN_DIR}/cmocka")
-
-    set(dttr_cmocka_target "")
-    set(dttr_cmocka_runtime_dir "")
-
-    if(TARGET cmocka::cmocka)
-        set(dttr_cmocka_target cmocka::cmocka)
-        set(dttr_cmocka_runtime_dir "$<TARGET_FILE_DIR:cmocka::cmocka>")
-    else()
-        find_package(PkgConfig QUIET)
-        if(PkgConfig_FOUND)
-            pkg_check_modules(CMOCKA IMPORTED_TARGET cmocka)
-        endif()
-
-        if(CMOCKA_FOUND)
-            set(dttr_cmocka_target PkgConfig::CMOCKA)
-            find_file(dttr_cmocka_runtime_dll
-                NAMES cmocka.dll
-                HINTS
-                    "${CMOCKA_PREFIX}/bin"
-                    "${CMOCKA_BINDIR}"
-                    "${CMOCKA_LIBDIR}/../bin"
-                NO_DEFAULT_PATH
-            )
-            if(dttr_cmocka_runtime_dll)
-                get_filename_component(
-                    dttr_cmocka_runtime_dir
-                    "${dttr_cmocka_runtime_dll}"
-                    DIRECTORY
-                )
-            endif()
-        endif()
-    endif()
-
-    if(NOT dttr_cmocka_target)
-        set(DTTR_CMOCKA_FOUND FALSE PARENT_SCOPE)
-        set(DTTR_CMOCKA_TARGET "" PARENT_SCOPE)
-        set(DTTR_CMOCKA_RUNTIME_DIR "" PARENT_SCOPE)
-        return()
-    endif()
-
-    set(DTTR_CMOCKA_FOUND TRUE PARENT_SCOPE)
-    set(DTTR_CMOCKA_TARGET ${dttr_cmocka_target} PARENT_SCOPE)
-    set(DTTR_CMOCKA_RUNTIME_DIR "${dttr_cmocka_runtime_dir}" PARENT_SCOPE)
-endfunction()
-
 function(dttr_cmocka_test_environment out_var)
     set(dttr_environment "PCDOGS_FIXTURES_DIR=${PCDOGS_FIXTURES_DIR}")
-    if(DTTR_CMOCKA_RUNTIME_DIR)
-        list(APPEND dttr_environment "WINEPATH=${DTTR_CMOCKA_RUNTIME_DIR}")
-    endif()
-
     if(PCDOGS_FIXTURES_REQUIRED)
         list(APPEND dttr_environment "PCDOGS_FIXTURES_REQUIRED=1")
     endif()
@@ -72,7 +20,7 @@ endfunction()
 function(dttr_check_cmocka_tests label out_var)
     cmake_parse_arguments(DTTR_CHECK "QUIET" "MESSAGE" "" ${ARGN})
 
-    if(NOT DTTR_CMOCKA_FOUND)
+    if(NOT TARGET cmocka::cmocka)
         if(TEST_DEPS_REQUIRED)
             message(FATAL_ERROR "cmocka is required when TEST_DEPS_REQUIRED=ON")
         endif()
@@ -110,7 +58,7 @@ function(dttr_add_cmocka_test_suite target)
         ${DTTR_SUITE_INCLUDE_DIRS}
     )
     target_link_libraries("${target}" PRIVATE
-        ${DTTR_CMOCKA_TARGET}
+        cmocka::cmocka
         ${DTTR_SUITE_LINK_LIBRARIES}
     )
 
