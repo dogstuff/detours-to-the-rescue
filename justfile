@@ -15,8 +15,9 @@ build-config-debug := "debug"
 build-config-release := "release"
 test-jobs := env_var_or_default("TEST_JOBS", "8")
 
-toolchain-dir := if env_var_or_default("DTTR_MISE", "") == "1" { ".toolchain/mise" } else { ".toolchain" }
-toolchain-file := toolchain-dir + "/toolchain.cmake"
+use-mise := env_var_or_default("DTTR_MISE", "")
+toolchain-dir := if use-mise == "1" { ".toolchain/mise" } else { ".toolchain" }
+toolchain-file := if use-mise == "1" { "cmake/mingw32.cmake" } else { ".toolchain/toolchain.cmake" }
 
 cached-sdl3gpu-shaders-dir := "modules/sidecar/shaders/cache/sdl3gpu"
 

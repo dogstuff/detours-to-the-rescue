@@ -52,7 +52,7 @@ file(GLOB DTTR_SIDECAR_SDL3GPU_SHADER_INPUTS CONFIGURE_DEPENDS
 
 add_custom_command(
     OUTPUT "${DTTR_SIDECAR_OPENGL_SHADER_HEADER}"
-    COMMAND "${CMAKE_CURRENT_SOURCE_DIR}/scripts/build-opengl-shaders.sh"
+    COMMAND bash "${CMAKE_CURRENT_SOURCE_DIR}/scripts/build-opengl-shaders.sh"
         "${DTTR_SIDECAR_GENERATED_SHADER_DIR}"
     DEPENDS
         "${CMAKE_CURRENT_SOURCE_DIR}/scripts/build-opengl-shaders.sh"
@@ -102,7 +102,7 @@ if(DTTR_USE_CACHED_SDL3GPU_SHADERS)
 else()
     add_custom_command(
         OUTPUT ${DTTR_SIDECAR_SDL3GPU_SHADER_OUTPUTS}
-        COMMAND "${CMAKE_CURRENT_SOURCE_DIR}/scripts/build-shaders.sh"
+        COMMAND bash "${CMAKE_CURRENT_SOURCE_DIR}/scripts/build-shaders.sh"
             "${DTTR_SIDECAR_GENERATED_SHADER_DIR}"
         DEPENDS
             "${CMAKE_CURRENT_SOURCE_DIR}/scripts/build-shaders.sh"

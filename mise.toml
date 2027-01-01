@@ -29,18 +29,37 @@ node = "24"
 "apt:xxd" = "latest"
 "apt:zip" = "latest"
 
+[vars]
+msys2 = '{{ get_env(name="MSYS2_ROOT", default="C:/msys64") }}'
+venv_bin = '{% if os() == "windows" %}.venv/Scripts{% else %}.venv/bin{% endif %}'
+
 [env]
-_.path = [".venv/bin"]
+_.path = """\
+    {% if os() == "windows" %}\
+    {{vars.msys2}}/usr/bin;{{vars.msys2}}/ucrt64/bin;{{vars.msys2}}/mingw32/bin;\
+    {% endif %}{{vars.venv_bin}}"""
+
 VIRTUAL_ENV = "{{config_root}}/.venv"
 
 BUILD_DIR = '{{ get_env(name="BUILD_DIR", default="build-mise") }}'
 DTTR_MISE = "1"
 DTTR_USE_CACHED_SDL3GPU_SHADERS = '{{ get_env(name="DTTR_USE_CACHED_SDL3GPU_SHADERS", default="ON") }}'
 
+[tasks.deps]
+description = "Install host build tools"
+run = "mise bootstrap packages apply"
+run_windows = """
+pacman -S --needed --noconfirm git make perl vim zip diffutils mingw-w64-i686-gcc \
+    mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-ninja mingw-w64-ucrt-x86_64-pkgconf \
+    mingw-w64-ucrt-x86_64-imagemagick mingw-w64-ucrt-x86_64-librsvg \
+    mingw-w64-ucrt-x86_64-nasm mingw-w64-ucrt-x86_64-doxygen
+"""
+
 [tasks.setup]
 description = "Prepare the development toolchain for DttR."
+shell = "bash -ec"
 run = """
 uv venv --allow-existing --python 3.14
-uv pip install --python .venv/bin/python -r requirements.txt black 'clang-format==22.*' zensical
-.venv/bin/python scripts/setup-mingw.py
+uv pip install --python .venv -r requirements.txt black 'clang-format==22.*' zensical
+{{vars.venv_bin}}/python scripts/setup-mingw.py
 """

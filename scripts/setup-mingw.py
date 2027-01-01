@@ -67,10 +67,18 @@ def build_cmocka(source, dest, options):
 
 
 def build_ffmpeg(source, dest, options):
+    prefix = dest
+    cross_flags = [f"--cross-prefix={TARGET}-"]
+
+    if os.name == "nt":
+        prefix = subprocess.check_output(["cygpath", "-u", dest], text=True).strip()
+        cross_flags = []
+
     configure = [
+        "bash",
         "./configure",
-        f"--prefix={dest}",
-        f"--cross-prefix={TARGET}-",
+        f"--prefix={prefix}",
+        *cross_flags,
         "--host-cc=cc",
         "--target-os=mingw32",
         "--arch=x86",
@@ -97,7 +105,12 @@ def prepare_library(name, package, install, compiler=b""):
         return
 
     # FFmpeg's makefiles require a path without spaces.
-    with tempfile.TemporaryDirectory(dir="/tmp") as tmp:
+    temp_dir = "/tmp"
+
+    if os.name == "nt":
+        temp_dir = subprocess.check_output(["cygpath", "-w", "/tmp"], text=True).strip()
+
+    with tempfile.TemporaryDirectory(dir=temp_dir) as tmp:
         work = Path(tmp)
         staged = work / name
         source = unpack(work, package)
@@ -170,22 +183,11 @@ def install_shaders(url):
         marker.write_text(url)
 
 
-def link_toolchain():
-    link = TOOLS / "toolchain.cmake"
-    target = Path("../../cmake/mingw32.cmake")
-
-    if link.is_symlink() and link.readlink() == target:
-        return
-
-    link.unlink(missing_ok=True)
-    link.symlink_to(target)
-
-
 def main():
     gcc = f"{TARGET}-gcc"
 
     if not shutil.which(gcc):
-        raise SystemExit("Missing i686 MinGW. Run mise bootstrap packages apply first.")
+        raise SystemExit("Missing i686 MinGW. Run mise run deps first.")
 
     path = Path(os.getenv("DTTR_MINGW_CONFIG", ROOT / "mingw.toml"))
 
@@ -201,8 +203,6 @@ def main():
     prepare_library("sdl3_mixer", config["sdl3_mixer"], install_sdl)
     prepare_library("cmocka", config["cmocka"], build_cmocka, compiler)
     prepare_library("ffmpeg", config["ffmpeg"], build_ffmpeg, compiler)
-
-    link_toolchain()
 
 
 if __name__ == "__main__":

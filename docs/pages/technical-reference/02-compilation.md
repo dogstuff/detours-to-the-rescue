@@ -1,6 +1,6 @@
 ---
 title: "Compiling the Project"
-description: "Cross-compile DttR for 32-bit Windows with mise or Nix, run the tests and package a release."
+description: "Build DttR for 32-bit Windows with mise or Nix, run the tests and package a release."
 seo_type: "article"
 ---
 
@@ -8,19 +8,19 @@ seo_type: "article"
 
 Build DttR for 32-bit Windows with [mise](https://mise.jdx.dev/) or [Nix](https://github.com/NixOS/nix).
 
-!!! info "Windows Builds"
-
-    On Windows, use WSL with the Nix flow below.
-
 ## mise
 
-Run from the repository root on Linux (apt) or macOS (Apple Silicon).
-On macOS, you'll need to install Homebrew and the Xcode Command Line Tools first.
+- **Windows x64** — Use PowerShell with an up-to-date [MSYS2](https://www.msys2.org/) installation.
+  Set `MSYS2_ROOT` if you installed MSYS2 in a directory other than `C:\msys64`.
+- **Linux (x64, ARM64)** — Use a distribution with APT, such as Debian 13.
+- **macOS (Apple Silicon)** — Install Homebrew and the Xcode Command Line Tools.
+
+Run these commands from the repository root.
 
 ```sh
 mise trust
-mise bootstrap packages apply
 mise install --locked
+mise run deps
 mise run setup
 mise exec -- just build
 # Output: build-mise/dist/debug/
@@ -29,6 +29,8 @@ mise exec -- just build
 With mise activated, you can omit `mise exec --`.
 
 ## Nix Flake
+
+On Windows, use WSL for the Nix build.
 
 Enter the development shell, then build the debug distribution:
 

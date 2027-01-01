@@ -11,7 +11,7 @@ file(GLOB DTTR_LOADER_ASM_INPUTS CONFIGURE_DEPENDS
 
 add_custom_command(
     OUTPUT "${DTTR_LOADER_GENERATED_ASM_HEADER}"
-    COMMAND "${CMAKE_CURRENT_SOURCE_DIR}/scripts/generate-asm-header.sh"
+    COMMAND bash "${CMAKE_CURRENT_SOURCE_DIR}/scripts/generate-asm-header.sh"
         "${CMAKE_CURRENT_SOURCE_DIR}/asm"
         "${DTTR_LOADER_GENERATED_ASM_HEADER}"
     DEPENDS
@@ -23,7 +23,7 @@ add_custom_command(
 
 add_custom_command(
     OUTPUT "${DTTR_LOADER_GENERATED_PACKED_SDB_HEADER}"
-    COMMAND "${CMAKE_CURRENT_SOURCE_DIR}/scripts/generate-packed-sdb-header.sh"
+    COMMAND bash "${CMAKE_CURRENT_SOURCE_DIR}/scripts/generate-packed-sdb-header.sh"
         "${CMAKE_CURRENT_SOURCE_DIR}/compat/packed_sdb.bin"
         "${DTTR_LOADER_GENERATED_PACKED_SDB_HEADER}"
     DEPENDS
