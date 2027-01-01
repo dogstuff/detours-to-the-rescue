@@ -1,6 +1,6 @@
 ---
 title: "Compiling the Project"
-description: "Build DttR for 32-bit Windows with mise, run the tests and package a release."
+description: "Build DttR for 32-bit Windows with mise."
 seo_type: "article"
 ---
 
